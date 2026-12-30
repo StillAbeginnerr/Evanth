@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis docs</title>
+<meta name="claude:search" content="Documentation site for Jarvis, a native macOS AI assistant that opens over any app as a glass bar. Readers browse guides on shortcuts, commands, the in-app agent, routines, the iPhone connection, the local API and the architecture. It looks like a Mintlify-style developer docs site with a left sidebar, search, an on-this-page outline, callouts and cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise developer docs, like a well-run Mintlify site.
+   IDEA: the Jarvis glass bar itself: a capsule with a cyan ring, used as hero and as the search box.
+   PICTURE: on the introduction, a live mock of the glass bar growing into its answer card.
+   COLOUR and TYPE: white / near-black ground, ink grey scale, one cyan accent (Jarvis' ring); Inter + JetBrains Mono.
+   LAYOUT: fixed top bar, left nav, 720px reading column, right outline above 1180px; stacks under 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0d10);--bg2:light-dark(#f7f8fa,#12151a);--ink:light-dark(#0f1419,#e8eaed);--ink2:light-dark(#4b5563,#a3aab5);--ink3:light-dark(#6b7280,#7d8592);
+--line:light-dark(#e7e9ee,#22272f);--acc:light-dark(#0891b2,#22d3ee);--accbg:light-dark(#ecfeff,#0c2a33);--code:light-dark(#f6f8fa,#151a21);
+--note:light-dark(#eff6ff,#0f1d33);--noteb:light-dark(#bfdbfe,#1e3a63);--warn:light-dark(#fffbeb,#2a2110);--warnb:light-dark(#fcd34d,#5c4813);--tip:light-dark(#ecfdf5,#0d261d);--tipb:light-dark(#86efac,#1c5a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;gap:16px;padding:0 20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink)}.logo:hover{text-decoration:none}
+.logo small{font-weight:500;font-size:12px;color:var(--ink3);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.ring{width:22px;height:22px;border-radius:50%;border:3px solid var(--acc);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 60%,transparent)}
+.sbtn{margin-left:auto;display:flex;align-items:center;gap:10px;width:min(300px,40vw);height:38px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--bg2);color:var(--ink3);font-size:14px}
+.sbtn kbd{margin-left:auto}
+kbd{font:500 11.5px 'JetBrains Mono',monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink2);white-space:nowrap}
+.menu{display:none;border:1px solid var(--line);background:var(--bg);border-radius:8px;width:40px;height:38px}
+/* layout */
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr) 220px;max-width:1440px;margin:0 auto}
+nav.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:24px 16px 40px 20px;border-right:1px solid var(--line)}
+.grp{margin-bottom:22px}.grp h5{margin:0 0 6px 10px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.side a{display:block;padding:5px 10px;margin:1px 0;border-radius:8px;color:var(--ink2);font-size:14px;line-height:1.45}
+.side a:hover{background:var(--bg2);color:var(--ink);text-decoration:none}
+.side a.on{background:var(--accbg);color:var(--acc);font-weight:600}
+main{padding:40px clamp(20px,5vw,64px) 80px;max-width:820px;width:100%;margin:0 auto}
+.eye{font-size:13.5px;font-weight:600;color:var(--acc);margin:0 0 6px}
+h1{font-size:clamp(28px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lede{font-size:17.5px;color:var(--ink2);margin:0 0 32px;line-height:1.6}
+h2{font-size:22px;letter-spacing:-.01em;margin:44px 0 12px;line-height:1.3}
+h3{font-size:17px;margin:28px 0 8px}
+h2 .hl,h3 .hl{opacity:0;margin-left:6px;color:var(--ink3);font-weight:400}h2:hover .hl,h3:hover .hl{opacity:1;text-decoration:none}
+p,li{color:var(--ink2)}strong{color:var(--ink);font-weight:600}
+ul,ol{padding-left:22px}li{margin:4px 0}li::marker{color:var(--ink3)}
+code{font:13.5px 'JetBrains Mono',ui-monospace,monospace;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--ink);overflow-wrap:anywhere}
+.pre{position:relative;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--code);overflow:hidden}
+.pre .ph{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+.pre pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.65 'JetBrains Mono',monospace;color:var(--ink)}
+.pre pre code{background:none;border:0;padding:0;font-size:inherit}
+.copy{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 9px;font-size:12px;color:var(--ink2);min-height:26px}
+.c-com{color:var(--ink3)}.c-key{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+.tw{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:18px 0}.tw table{margin:0}
+th{text-align:left;font-weight:600;color:var(--ink);background:var(--bg2);font-size:13px}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}
+td{color:var(--ink2)}td:first-child{white-space:nowrap}
+.cl{display:flex;gap:12px;border:1px solid;border-radius:12px;padding:14px 16px;margin:20px 0;font-size:14.5px}
+.cl p{margin:0;color:var(--ink)}.cl svg{flex:none;margin-top:3px}
+.cl.note{background:var(--note);border-color:var(--noteb)}.cl.warn{background:var(--warn);border-color:var(--warnb)}.cl.tip{background:var(--tip);border-color:var(--tipb)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.card{display:block;border:1px solid var(--line);border-radius:14px;padding:18px;color:inherit;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);text-decoration:none;transform:translateY(-1px)}
+.card .ic{width:34px;height:34px;border-radius:9px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;margin-bottom:12px}
+.card b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}.card span{color:var(--ink2);font-size:14px;line-height:1.55}
+.steps{margin:22px 0;padding:0;list-style:none;counter-reset:s}
+.steps>li{position:relative;padding:0 0 22px 46px;margin:0;counter-increment:s}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink)}
+.steps>li::after{content:"";position:absolute;left:14px;top:34px;bottom:4px;width:1px;background:var(--line)}
+.steps>li:last-child::after{display:none}
+.steps b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.badge{display:inline-block;font:600 11.5px Inter,sans-serif;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.badge.get{color:#059669;border-color:#05966955}.badge.post{color:#2563eb;border-color:#2563eb55}.badge.ok{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+/* hero picture */
+.hero{position:relative;border-radius:18px;overflow:hidden;margin:0 0 36px;padding:44px 24px 36px;background:radial-gradient(120% 90% at 20% 0%,#164e63,transparent 60%),radial-gradient(90% 80% at 100% 100%,#3b0764,transparent 55%),#0b1220;display:grid;place-items:center}
+.glass{width:min(540px,100%);border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px);box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);color:#eef6fa;overflow:hidden}
+.gbar{display:flex;align-items:center;gap:10px;padding:12px 16px;font-size:15px}
+.gbar .q{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbar .q::after{content:"";display:inline-block;width:2px;height:17px;background:#67e8f9;vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
+.chip{font-size:12px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.gans{border-top:1px solid rgba(255,255,255,.15);padding:14px 18px 16px;font-size:14px;line-height:1.6;color:#d6e4ea}
+.gans .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gans .row span{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12)}
+.gans .row span:first-child{background:#22d3ee;color:#062830;font-weight:600}
+.step{font:12.5px 'JetBrains Mono',monospace;color:#a5f3fc;margin:2px 0}
+.hring{position:absolute;top:16px;right:18px;width:18px;height:18px;border-radius:50%;border:3px solid #22d3ee;box-shadow:0 0 14px #22d3ee;animation:pu 2s ease-in-out infinite}
+.hkeys{margin-top:18px;color:#94a3b8;font-size:13px}.hkeys kbd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+@keyframes bl{50%{opacity:0}}@keyframes pu{50%{box-shadow:0 0 2px #22d3ee;opacity:.7}}
+/* outline + pager */
+aside.toc{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:40px 20px 0 8px;font-size:13.5px}
+.toc h6{margin:0 0 10px;font-size:13px;color:var(--ink)}
+.toc a{display:block;color:var(--ink3);padding:4px 0 4px 12px;border-left:1px solid var(--line);line-height:1.4}
+.toc a.l3{padding-left:24px}.toc a.on{color:var(--acc);border-left-color:var(--acc)}.toc a:hover{color:var(--ink);text-decoration:none}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{border:1px solid var(--line);border-radius:12px;padding:12px 16px;color:var(--ink)}.pager a:hover{border-color:var(--acc);text-decoration:none}
+.pager small{display:block;color:var(--ink3);font-size:12.5px}.pager .nx{text-align:right;grid-column:2}
+.foot{margin-top:28px;font-size:13px;color:var(--ink3)}
+/* search */
+.sm{position:fixed;inset:0;z-index:50;background:rgba(5,8,12,.45);backdrop-filter:blur(3px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.sm.open{display:flex}
+.sbox{width:min(620px,100%);background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+.sbox input{width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:16px 18px;font:16px Inter,sans-serif;color:var(--ink);outline:none}
+.res{max-height:55vh;overflow-y:auto;padding:8px}
+.res a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink)}.res a:hover,.res a.on{background:var(--accbg);text-decoration:none}
+.res small{display:block;color:var(--ink3);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res mark{background:none;color:var(--acc);font-weight:600}
+.empty{padding:20px;color:var(--ink3);text-align:center;font-size:14px}
+@media(max-width:1180px){.wrap{grid-template-columns:260px minmax(0,1fr)}aside.toc{display:none}}
+@media(max-width:900px){.wrap{display:block}.menu{display:grid;place-items:center}
+ nav.side{position:fixed;top:60px;left:0;bottom:0;width:min(300px,85vw);height:auto;background:var(--bg);z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:20px 0 40px -20px rgba(0,0,0,.3)}
+ nav.side.open{transform:none}.sbtn{width:auto}.sbtn .t{display:none}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}main{padding-top:28px}td:first-child{white-space:normal}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--ink);font-weight:600;font-size:12.5px}.stack td:empty{display:none}.pager{grid-template-columns:minmax(0,1fr)}.pager .nx{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="menu" id="menu" aria-label="Open navigation"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="logo" href="#introduction"><span class="ring"></span>Jarvis <small>v0.1 docs</small></a>
+  <button class="sbtn" id="sbtn" aria-label="Search the docs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="t">Search docs…</span><kbd>⌘K</kbd></button>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Documentation"></nav>
+  <main id="main"><p>Loading the docs…</p></main>
+  <aside class="toc" id="toc"></aside>
+</div>
+<div class="sm" id="sm" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox"><input id="q" placeholder="Search shortcuts, tools, routines, API…" autocomplete="off" spellcheck="false"><div class="res" id="res"></div></div>
+</div>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})
+</script>
+<script>
+{
+const I={
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',key:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 11h.01M11 11h.01M15 11h.01M8 15h8"/>',
+ hand:'<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V4a2 2 0 0 1 4 0v8M9 11a2 2 0 0 0-4 0v3a7 7 0 0 0 14 0v-2"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+ term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',brain:'<path d="M12 5a3 3 0 0 0-6 .5A3 3 0 0 0 4 11a3 3 0 0 0 2 5 3 3 0 0 0 6 1V5zM12 5a3 3 0 0 1 6 .5A3 3 0 0 1 20 11a3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+ code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'};
+const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const callout=(k,html)=>`<div class="cl ${k}">${ic(k==='warn'?'alert':k==='tip'?'check':'info')}<p>${html}</p></div>`;
+const cards=a=>`<div class="cards">${a.map(([i,t,d,h])=>`<a class="card" href="#${h}"><div class="ic">${ic(i)}</div><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
+const steps=a=>`<ol class="steps">${a.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('')}</ol>`;
+const tbl=(h,rows,st)=>`<div class="tw"><table class="${st?'stack':''}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const code=(lang,txt)=>`<div class="pre"><div class="ph"><span>${lang}</span><button class="copy">Copy</button></div><pre><code>${txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(^|\n)(\s*#[^\n]*)/g,'$1<span class="c-com">$2</span>')}</code></pre></div>`;
+const m=(v,p)=>`<span class="badge ${v.toLowerCase()}">${v}</span> <code>${p}</code>`;
+
+const NAV=[
+ ['Get started',['introduction','quickstart','permissions']],
+ ['Using Jarvis',['glass-bar','shortcuts','commands','context','quick-actions','writing-style','today','jarvis-mode','study-mode']],
+ ['Memory and history',['memory-rules','history','usage']],
+ ['Agent',['acting-in-apps','safety','run-command','claude-code','background-tasks','web-search']],
+ ['Automation',['routines','leads','learning','self-update']],
+ ['iPhone',['iphone-wifi','iphone-icloud','api-reference']],
+ ['Architecture',['overview','request-flow','tools','macos','source-files','privacy']],
+ ['Project',['roadmap','improvement-ideas','known-limits']]];
+
+const P={
+introduction:{t:'Introduction',d:'Jarvis is a personal AI assistant for the Mac. Open it on top of any app, it understands what you\'re working on, and it can act in apps with your approval.',h:()=>`
+<div class="hero"><span class="hring" title="Jarvis is working"></span>
+ <div class="glass"><div class="gbar">${ic('spark',16)}<span class="q">reply to Sam and say Thursday works</span><span class="chip">Mail</span><span class="chip">“Can we move the…”</span></div>
+ <div class="gans"><div class="step">✓ read_window · Mail</div><div class="step">✓ click e14 · Reply</div><div class="step">✓ set_text e22</div>
+ Hi Sam, Thursday works well for me. Shall we keep it at 3 pm?
+ <div class="row"><span>Paste into Mail</span><span>Copy</span><span>Shorter</span><span>New</span></div></div></div>
+ <div class="hkeys"><kbd>⌥Space</kbd> open · <kbd>⌥⇧Space</kbd> summarize selection · <kbd>⌥Esc</kbd> stop</div></div>
+<h2>What Jarvis does</h2>
+<p>Jarvis is a native Swift app that lives in your menu bar. Press <kbd>⌥Space</kbd> anywhere and a glass capsule appears in the middle of the screen. Ask a question, run a <code>/</code> command, or hand it a task like “open Notes and write a shopping list”. Answers stream in from Claude Haiku 5.5, and it idles at about 50–60 MB of memory with no background server.</p>
+${cards([['bolt','Quickstart','Build the app, add your API key and grant permissions.','quickstart'],['key','Shortcuts and commands','Every hotkey and slash command in one place.','shortcuts'],['hand','Acting in apps','How the agent sees, clicks and types, and when it asks first.','acting-in-apps'],['clock','Routines','Scheduled briefs, watchers and a secretary mode.','routines'],['phone','iPhone','Ask from Siri or a Shortcut, or pair the native app.','iphone-wifi'],['layers','Architecture','The agent loop, tools, macOS bridges and data files.','overview']])}
+<h2>Principles</h2>
+<ul><li><strong>Local first.</strong> Memory, rules, history and usage are JSON files on your Mac; the API key stays in the Keychain.</li>
+<li><strong>Asks before anything serious.</strong> Sending, posting, deleting and paying always need your Allow.</li>
+<li><strong>Everything reversible.</strong> Memory and rule changes can be undone in History.</li>
+<li><strong>Cheap.</strong> Haiku 5.5 at $0.10 / $0.50 per million tokens, with a monthly budget warning.</li></ul>`},
+
+quickstart:{t:'Quickstart',d:'Build Jarvis from source, install it into ~/Applications and finish first-run setup in a few minutes.',h:()=>`
+${callout('note','Jarvis needs macOS 14 (Sonoma) or later on Apple silicon, and the Swift compiler from Xcode or the Command Line Tools. There is no Xcode project: <code>mac/build.sh</code> calls <code>swiftc</code> directly.')}
+<h2>Install</h2>
+${steps([['Build and install','<p>The script compiles every file in <code>mac/sources/</code>, writes <code>Info.plist</code>, signs the app and copies it to <code>~/Applications</code>.</p>'+code('bash','cd jarvis                       # your clone of the project\n./build.sh                      # compiles, signs locally, installs\nopen ~/Applications/Jarvis.app')],
+ ['Add your Claude API key','<p>Click the menu bar icon → <strong>Settings…</strong> and paste a key from console.anthropic.com → API Keys. It is stored in the Keychain, never in a file.</p>'],
+ ['Allow Accessibility','<p>Needed for selected text, pasting and every agent action. See <a href="#permissions">Permissions</a>.</p>'],
+ ['Optionally allow Screen Recording','<p>Needed only for screen questions (<code>/screen</code>) and the screenshot fallback.</p>'],
+ ['Press ⌥Space','<p>The glass bar opens over whatever app you are in. Type a question and press Return.</p>']])}
+<h2>Test flags</h2>
+${code('bash','open -a Jarvis --args --show   # opens the bar\nopen -a Jarvis --args --demo   # opens the bar with a sample answer')}
+<h2>Keep permissions across rebuilds</h2>
+<p>macOS ties Accessibility and Screen Recording grants to the app's signature. If a code-signing identity named <strong>Jarvis Local Signing</strong> exists in your keychain, <code>mac/build.sh</code> signs with it and the grants survive rebuilds. Otherwise it signs ad hoc and prints a warning.</p>
+${callout('warn','With ad-hoc signing you have to re-grant Accessibility and Screen Recording after every build.')}`},
+
+permissions:{t:'Permissions',d:'What Jarvis asks macOS for, and why.',h:()=>`
+${tbl(['Permission','Used for','Required'],[['<strong>Accessibility</strong>','Reading selected text and app controls, pasting, typing, clicking','Yes'],['<strong>Screen Recording</strong>','<code>/screen</code>, the screenshot fallback, approval previews, the iPhone screen view','Optional'],['<strong>Microphone</strong>','Dictation in the bar and the “Hey Jarvis” wake word','Optional'],['<strong>Speech Recognition</strong>','Turning speech into text, on-device where supported','Optional'],['<strong>Reminders</strong>','Adding, listing and ticking off to-dos; the Today card and the morning brief','Optional, asked on first use'],['<strong>Calendars</strong>','Adding and listing events; the Today card and the morning brief','Optional, asked on first use'],['<strong>Automation (Mail)</strong>','Reading unread Apple Mail for the morning brief, only while Mail is open','Optional']],1)}
+<p>Electron apps (Cursor, Slack) and Chromium browsers are asked to expose their controls through <code>AXManualAccessibility</code> and <code>AXEnhancedUserInterface</code>.</p>
+${callout('tip','Starting at login uses a LaunchAgent that opens the app. It needs no extra permission.')}`},
+
+'glass-bar':{t:'The glass bar',d:'A glass capsule in the center of the screen that grows downward into a glass answer card.',h:()=>`
+<h2>Anatomy</h2>
+<ul><li><strong>Ring:</strong> the cyan ring at the left of the capsule glows at rest, spins while Jarvis works and breathes while it listens.</li>
+<li><strong>Capsule:</strong> where you type. A mic button lets you speak instead; it pulses red while listening and the text appears live.</li>
+<li><strong>Chips:</strong> the app you are in and your selected text. Click × to drop the selection.</li>
+<li><strong>Answer card:</strong> streams the reply, shows ✓ lines for agent steps, 🔎 for history searches and 🌐 with sources for web searches.</li>
+<li><strong>Answer buttons:</strong> <strong>Paste into [app]</strong> (or Return on an empty bar), <strong>Copy</strong>, <strong>Shorter</strong>, <strong>New</strong>, and <strong>Read aloud</strong>.</li></ul>
+<h2>Behaviour</h2>
+<p>Clicking elsewhere hides it, like Spotlight. It stays open while a task runs. It follows light and dark mode.</p>
+<h2>The empty bar</h2>
+<p>When the bar opens with nothing in it, it shows the <a href="#today">Today card</a> (if Calendar or Reminders access is on), your recent chats, and key hints: <kbd>⌥Space</kbd> close, <kbd>/</kbd> commands, <kbd>&amp;</kbd> run in background, <kbd>⌥M</kbd> speak.</p>
+<h2>Continue where you left off</h2>
+<p>When the bar opens empty it also lists your recent chats, newest first. Click one to reopen it with its messages; Claude gets the earlier conversation as context. The <strong>clock button</strong> lists past chats at any time. Routine runs are not listed here; they live in Settings → Routines.</p>
+<h2>Read aloud</h2>
+<p><strong>Read aloud</strong> under any answer speaks it with the Mac's voice. <strong>Stop reading</strong> stops it.</p>`},
+
+shortcuts:{t:'Keyboard shortcuts',d:'Global hotkeys work from any app.',h:()=>`
+${tbl(['Shortcut','What it does'],[['<kbd>⌥Space</kbd>','Opens the glass bar over any app. Press again, or Esc, to close it.'],['<kbd>⌥⇧Space</kbd>','Summarizes the text you have selected.'],['<kbd>⌥Esc</kbd>','Stops any running task, routine or command, from anywhere.'],['<kbd>⌥M</kbd> (bar open)','Mic: speak your question. It sends when you stop talking; click the mic again to stop and edit first.'],['Menu bar icon','Open Jarvis, stop a task, open Memory, Rules, History, Usage or Settings, quit.']],1)}
+<p>Hotkeys are registered through Carbon, so they need no permission.</p>`},
+
+commands:{t:'Slash commands',d:'Type / in the bar to pick a command. Add words after it to steer it.',h:()=>`
+${tbl(['Command','What it does'],[['<code>/summarize</code>','Key points of the selected text'],['<code>/explain</code>','Explains it simply; for errors, what is wrong and how to fix it'],['<code>/reply</code>','Drafts a reply to it'],['<code>/fix</code>','Fixes grammar and clarity, keeping your voice'],['<code>/shorter</code>','Makes it shorter'],['<code>/translate</code>','Translates into English, or into the language you name'],['<code>/screen</code>','Asks about what is on screen'],['<code>/clipboard</code>','Asks about what you copied'],['<code>/study</code>','Turns study mode on or off'],['<code>/claude</code>','Asks your Claude Code about a code folder'],['<code>/update</code>','Asks Claude Code to change Jarvis itself'],['<code>/new</code>','Starts a new conversation'],['<code>/memory</code> <code>/rules</code> <code>/history</code> <code>/usage</code> <code>/settings</code>','Opens that section of the settings window']],1)}
+${code('text','/translate hindi\n/reply politely decline')}
+<h2>Your own commands</h2>
+<p>In <strong>Settings → Commands</strong>, save prompts as <code>/name</code>, for example <code>/standup</code> or <code>/investor-update</code>. They appear at the top of the <code>/</code> list and include the selected text automatically.</p>
+<p>You can also just ask: “make a <code>/vocab-quiz</code> command that quizzes me on 5 words”. Jarvis saves it with <code>add_command</code> and it appears in the <code>/</code> list at once; “delete /vocab-quiz” removes it with <code>remove_command</code>.</p>`},
+
+context:{t:'Context',d:'What Jarvis knows about the moment you open it.',h:()=>`
+<ul><li><strong>Selected text</strong> in the current app (Chrome, Mail, Notes, Slack, Cursor…).</li>
+<li><strong>Clipboard</strong> text, only when you ask (<code>/clipboard</code>).</li>
+<li><strong>Screen:</strong> a screenshot of the current window, only when you ask (<code>/screen</code>) or a task needs it.</li>
+<li><strong>Current app and window title</strong>, plus the date and time.</li></ul>
+<p>This becomes a <code>&lt;context&gt;</code> block at the start of your message. See <a href="#request-flow">How a request flows</a>.</p>
+${callout('note','Blocked apps and windows whose titles contain blocked words are never read or captured. See <a href="#safety">Safety</a>.')}`},
+
+'quick-actions':{t:'Quick actions',d:'A small row of actions that appears next to text you select with the mouse.',h:()=>`
+<p>Select at least a few words in any app and a dark row appears just above the selection: <strong>Fix · Shorter · Translate · Reply · Ask…</strong></p>
+<ul><li><strong>Fix, Shorter, Translate</strong> rewrite the text and paste it over your selection. <kbd>⌘Z</kbd> in that app undoes it.</li>
+<li><strong>Translate</strong> turns text into English. For English text it uses the language your rules or memory name, so add a rule like “translate into Hindi”.</li>
+<li><strong>Reply</strong> and <strong>Ask…</strong> open the glass bar with the selection.</li></ul>
+<p>The row disappears when you click or type elsewhere, or after 8 seconds. It never appears in blocked apps. Turn it off in <strong>Settings → Features</strong>.</p>`},
+
+'writing-style':{t:'Writing style per app',d:'Jarvis adjusts how it writes to the app you are in.',h:()=>`
+${tbl(['App type','Style'],[['Email (Mail, Outlook, Gmail)','Full, polite emails in plain text'],['Chat (Slack, Messages, WhatsApp)','Short and casual'],['Code (Cursor, Xcode, Terminal)','Precise, with code blocks'],['X','Posts under 280 characters'],['LinkedIn','Professional'],['Notes and Docs','Clear prose']],1)}
+<p>Add your own per app or website in <strong>Settings → Apps</strong>. Yours take priority over the built-in styles.</p>`},
+
+today:{t:'To-dos and calendar',d:'To-dos go to Apple Reminders and events to Apple Calendar, so everything syncs to your iPhone through iCloud.',h:()=>`
+${code('text','remind me to call the dentist at 10\nblock 2 hours Friday for writing\nwhat\'s on today?\nwhat do I have to do this week?\ndone with the dentist')}
+<h2>Adding and ticking off</h2>
+<ul><li><strong>To-dos</strong> go to Apple Reminders, with an alert when you give a time. <strong>Events</strong> go to Apple Calendar, including Google and iCloud calendars already added there.</li>
+<li>Additions run straight away and show as a ☑︎ or 📅 line. <strong>Every addition or tick can be undone in History.</strong></li>
+<li>Jarvis never invites anyone to an event and never deletes your to-dos or events.</li></ul>
+<h2>Today card</h2>
+<p>The empty bar shows today at a glance: up to four upcoming events on the left (the next one in cyan, with “in 12 min” when it starts within the hour) and up to four to-dos due today on the right. Click a to-do's circle to mark it done; overdue ones are marked “late”. The card refreshes every time the bar opens.</p>
+<h2>Morning brief</h2>
+<p>When the Mac wakes or unlocks before noon (once a day), Jarvis speaks a short brief and shows it as a notification: today's calendar, to-dos due or overdue, the unread mail that matters, and today's routines. <strong>Brief me now</strong> in Settings → Jarvis mode → Today plays it any time.</p>
+${callout('note','<strong>Mail in the brief:</strong> Jarvis reads unread Apple Mail from the last day, <em>only if Mail is already open</em>, and mentions only messages from real people that need a reply or decision. Nothing is marked read. Turn it off with <strong>Include mail in the morning brief</strong>.')}
+<h2>Access</h2>
+<p>macOS asks the first time. Manage it in <strong>Settings → Jarvis mode → Today</strong> or System Settings → Privacy &amp; Security. Routines can use these tools too, for example a Friday routine that lists next week's events.</p>`},
+
+'jarvis-mode':{t:'Jarvis mode',d:'Voice in and voice out: a wake word, a natural voice and a Jarvis that speaks first. Settings → Jarvis mode.',h:()=>`
+<h2>“Hey Jarvis” wake word</h2>
+<p>Say “Jarvis” and your question. Jarvis plays a soft chime, answers in the bar and speaks the reply. Speech is recognised on the Mac only, and listening pauses while you dictate or while Jarvis speaks.</p>
+<h2>Natural voice</h2>
+<p>Jarvis picks the best installed English voice, preferring British Premium or Enhanced voices (Daniel, Jamie). Settings explains how to download one.</p>
+<h2>Speaks first</h2>
+<ul><li>A <a href="#today-morning-brief">morning brief</a> when the Mac wakes: calendar, to-dos due, the mail that matters, routines</li><li>“Your routine is ready”</li><li>Low battery at 20% and 10%</li></ul>
+${callout('note','Jarvis stays silent from 11 pm to 7 am and while the screen is locked.')}
+<h2>Personality and ring</h2>
+<p>Calm, composed, a little dry; it uses your first name now and then. A small cyan ring at the top right (and in the bar) pulses with your voice while Jarvis listens, spins while it works and glows while it speaks.</p>`},
+
+'study-mode':{t:'Study mode',d:'A full-focus mode for exam prep, flashcards and language practice. Toggle it with the graduation-cap button or /study.',h:()=>`
+<ul><li>Opening Jarvis blurs and dims the whole screen behind the bar, including the Dock and menu bar.</li>
+<li>Jarvis becomes large and centred near the top, with bigger text.</li>
+<li>Only <kbd>Esc</kbd> or <kbd>⌥Space</kbd> closes it. A stray click outside puts the cursor back in the bar instead of ending a quiz.</li>
+<li>The setting is remembered until you turn it off.</li>
+<li>When Jarvis needs to act in an app, the blur steps aside so it can see the screen.</li></ul>`},
+
+'memory-rules':{t:'Memory and rules',d:'Facts Jarvis keeps about you, and standing instructions in plain English.',h:()=>`
+<h2>Memory</h2>
+<p>Say “remember that…” and Jarvis keeps the fact. Memory is included in every answer. See, edit and delete everything in <strong>Memory</strong>.</p>
+<h2>Rules</h2>
+<p>Standing instructions such as “keep answers short” or “X posts under 280 characters”. Add them by saying “from now on…” or in <strong>Rules</strong>; each can be switched on or off.</p>
+${callout('tip','Claude edits memory and rules through the <code>remember</code>, <code>forget</code>, <code>add_rule</code> and <code>remove_rule</code> tools. Every change is logged and can be undone in History.')}`},
+
+history:{t:'History and undo',d:'A record of everything Jarvis did, and a searchable archive of past conversations.',h:()=>`
+<h2>Action history</h2>
+<p>Memory and rule changes, screenshots, clicks, typing, pastes and shell commands with their exit codes. Memory and rule changes can be <strong>undone</strong>; for actions in other apps use <kbd>⌘Z</kbd> in that app.</p>
+<h2>Jarvis searches its own history</h2>
+<p>Every question and answer is saved on your Mac. When you refer to earlier work (“what did I ask yesterday?”, “send the same reply as last time”), Jarvis calls <code>search_history</code>, shown as a 🔎 line. Only the matching parts (best 12) are sent to Claude, so costs stay low.</p>
+${tbl(['Setting','Value'],[['Retention','180 days, up to 1,000 conversations'],['Clear','History → Clear history… (memory and rules are kept)']])}`},
+
+usage:{t:'Usage and cost',d:'Requests, tokens and estimated cost, with a monthly budget.',h:()=>`
+<p>The Usage screen shows requests, tokens and estimated cost for today, this week, this month and all time. A monthly budget warning defaults to <strong>$5</strong>.</p>
+${tbl(['Item','Price'],[['Haiku 5.5 (default)','$0.10 in / $0.50 out per 1M tokens'],['Sonnet 5.5','$2 / $10 per 1M tokens'],['Opus 5.5','$4 / $20 per 1M tokens'],['Fable 5.2','$8 / $40 per 1M tokens'],['Web search','$10 per 1,000 searches (max 5 per question)'],['Reflection run','About 1 cent'],['Lead finder run','About $0.10–0.20 in web searches']])}
+${callout('warn','The cost shown is an estimate. Your bill at console.anthropic.com is the source of truth.')}`},
+
+'acting-in-apps':{t:'Acting in apps',d:'Jarvis can carry out tasks such as “open Notes and write a shopping list” or “reply to Sam and send it”.',h:()=>`
+${steps([['Sees','<p>Reads each app\'s buttons and fields through Accessibility, labelled <code>e1</code>, <code>e2</code>, …</p>'],['Acts','<p>Clicks, fills text fields, types, presses keys and shortcuts, opens apps and websites.</p>'],['Falls back','<p>When an app hides its controls, takes a screenshot and clicks a point on it.</p>'],['Checks','<p>Verifies the result after every step, then decides the next one.</p>']])}
+<p>Ordinary steps run on their own and appear as ✓ lines in the card and in History. The loop stops after <strong>30 steps</strong>; say “continue” to go on. The full list of actions is in <a href="#tools">Tools</a>.</p>`},
+
+safety:{t:'Safety',d:'Ordinary steps run on their own. Serious steps ask, one at a time.',h:()=>`
+<h2>What counts as serious</h2>
+<p>Anything that looks like send, post, publish, delete, remove, archive, pay, buy, order, submit, share, invite, confirm, accept, approve, sign, deploy, merge, reset, erase or uninstall. Pressing Return/Enter and typing text with line breaks also count, because those can send a message.</p>
+${callout('warn','Jarvis never sends, posts or buys unless you asked for exactly that. <kbd>⌥Esc</kbd> or <kbd>Esc</kbd> stops a task instantly.')}
+<h2>Preview before serious steps</h2>
+<p>The approval card shows everything Jarvis typed during the task and, if Screen Recording is allowed, a screenshot of the window as it is right now. Choose <strong>Allow</strong> or <strong>Deny</strong>.</p>
+<h2>Blocked apps and words</h2>
+${tbl(['List','Defaults'],[['Blocked apps','1Password, Bitwarden, Keychain Access, Passwords'],['Blocked words (window or tab title)','bank, paypal, password, wallet']])}
+<p>Jarvis never reads, screenshots or acts in these. Edit both in <strong>Settings → Apps</strong>.</p>`},
+
+'run-command':{t:'Run commands',d:'Ask in plain words and Jarvis runs the command in your normal shell (zsh, your PATH, Homebrew).',h:()=>`
+${code('text','install Discord with brew\nwhat\'s using port 3000?\ngit status in my-app\nrun the tests')}
+<h2>How commands are sorted</h2>
+${tbl(['Class','Examples','Approval'],[['Look-only','<code>ls</code>, <code>cat</code>, <code>git status/log/diff</code>, <code>brew list/info</code>, <code>df</code>, <code>ps</code>, <code>--version</code>','Runs straight away'],['Changes','<code>brew install</code>, <code>npm install</code>, <code>mkdir</code>, builds, anything piped or redirected','Asks; “Allow for 1 hour” covers these'],['Destructive','<code>rm</code>, <code>git push</code>, <code>reset --hard</code>, <code>git clean</code>, <code>kill</code>, <code>uninstall</code>, <code>find -delete</code>, <code>curl … | sh</code>','Always asks'],['Needs password','<code>sudo</code>','Refused; run it in Terminal']],1)}
+<p>Commands cannot answer prompts, so Jarvis adds <code>--yes</code>-style flags where it can. Each run stops after 15 minutes. Routines may only run look-only commands. <kbd>⌥Esc</kbd> stops a running command.</p>`},
+
+'claude-code':{t:'Ask Claude Code',d:'Ask questions about your code from the bar with /claude. Jarvis runs your own Claude Code, read-only.',h:()=>`
+${code('text','/claude where do we calculate credits?\n/claude how does login work in my-app?')}
+<p>Jarvis runs <code>claude -p</code> with your Claude Code sign-in and subscription, inside the folder. It can read, search and look at git history, but cannot edit files or run other commands. The answer comes back in the glass card with file paths. Jarvis also uses this on its own (<code>ask_claude_code</code>) for questions about files in a folder.</p>
+${tbl(['Setting','Value'],[['Main code folder','Settings → General → Code; any folder inside your home folder'],['Typical time','Under a minute to a few minutes'],['Cost cap','$5 of usage per question; a small question is about $0.10']])}`},
+
+'background-tasks':{t:'Background tasks',d:'Start a message with & and it runs as its own conversation, so the bar is free straight away.',h:()=>`
+${code('text','& find 10 leads\n& /claude explain our credits system\n& run the tests in my-app')}
+<ul><li><strong>Up to 4 run at once.</strong> More queue up and start automatically.</li>
+<li><strong>App lane:</strong> tasks that click and type take turns so they never fight over the mouse (“⏳ Waiting: another task is using the apps”). Research, code questions and commands don't wait.</li>
+<li>The <strong>N running</strong> chip opens the task list: live status, results, approvals labelled with the task, Copy answer, Stop and Remove.</li>
+<li>You get a notification when a task finishes or needs you. <kbd>⌥Esc</kbd> stops all tasks.</li></ul>`},
+
+'web-search':{t:'Web search',d:'Jarvis looks things up online when it needs current facts.',h:()=>`
+<p>News, prices, docs, companies: you'll see 🌐 and the source sites in the card. <code>web_search</code> is a server tool that runs on Anthropic's side, at most 5 times per question, at $10 per 1,000 searches, included in Usage. Turn it off in <strong>Settings → Features</strong>.</p>`},
+
+routines:{t:'Routines',d:'Tasks Jarvis repeats on a schedule: gathering information, watching an inbox, or acting as your secretary.',h:()=>`
+<p>Results land in <strong>Settings → Routines</strong> and as notifications. Each routine has a name, an instruction and a schedule: <strong>Every few minutes</strong> (5 minutes minimum), <strong>Every day</strong> at a time, or <strong>Weekdays only</strong>. A slot missed by more than 30 minutes is skipped. A run that takes longer than 10 minutes (15 for routines that use apps) is stopped automatically.</p>
+<h2>Templates</h2>
+${tbl(['Routine','Schedule','Does'],[['Morning news brief','Every day 09:00','5 bullets of news in your field, with sources'],['Competitor watch','Weekdays 10:00','Launches, pricing and funding news from competitors'],['Lead finder','Weekdays 10:00','Up to 10 new leads, saved with <code>save_lead</code>'],['Inbox watch','Every 30 min · uses apps','Notifies about unread mail from real people; never replies'],['WhatsApp secretary','Every 15 min · secretary','Replies briefly on your behalf; defers money and meetings']],1)}
+<p>Templates are starting points: edit each instruction to name your own product, field and contacts.</p>
+<h2>Options</h2>
+<ul><li><strong>Uses apps:</strong> may click and type, so it runs only after you've been away from the keyboard for 90 seconds.</li>
+<li><strong>Secretary:</strong> may send messages without asking, but never anything involving money or deleting.</li></ul>
+<p>Routines reach you with <code>notify_user</code>: a Mac notification for anything urgent, anything that needs your decision, or a result you should see right away.</p>
+${callout('note','Routines may only run look-only shell commands. <kbd>⌥Esc</kbd> stops any routine.')}`},
+
+leads:{t:'Lead finder',d:'Finds early users who describe your problem in public posts, and drafts a personal reply for each. Settings → Leads.',h:()=>`
+<p>Start by writing a short <strong>lead profile</strong>: what your product does and who your ideal early users are, in the words they would use to describe their problem. The profile that ships is an example; replace it with yours.</p>
+<p><strong>Find leads now</strong> (or the Lead finder routine) searches Reddit, X, Hacker News, Product Hunt comments, forums and blogs.</p>
+${tbl(['Field','Content'],[['Who','Handle, platform, link'],['Evidence','Their own words and the post date'],['Fit','Score from 1 to 5 with the reason'],['Reply','A drafted personal reply'],['Status','New → Contacted → Replied / Not a fit']])}
+<p>Open the post, copy the reply, or export everything to CSV. Duplicates are skipped.</p>
+${callout('warn','You send every message yourself. Jarvis never posts or DMs and never collects emails or phone numbers: mass outreach breaks Reddit\'s and X\'s rules and gets accounts banned.')}`},
+
+learning:{t:'Learns and improves',d:'Jarvis collects usage signals on your Mac and proposes improvements you approve. Settings → Improve.',h:()=>`
+<h2>Signals</h2>
+<p>👍/👎 on answers, Shorter presses, errors, denied steps, failed actions, commands, quick actions, pastes, routines that needed you, and which apps you use Jarvis in. Kept on this Mac only.</p>
+<h2>Reflection</h2>
+<p>Weekly (once at least 30 new signals have built up), or on <strong>Improve Jarvis now</strong>. Claude reviews the last 30 days and proposes up to 8 improvements, each citing its evidence:</p>
+${tbl(['Kind','Example'],[['Rule','Many Shorter presses → “keep answers short”'],['Command','A prompt you keep repeating'],['App style','An app where answers get corrected'],['Memory','A fact the signals clearly show'],['Feature idea','Goes to <code>improvements.md</code> or <strong>Copy for Claude Code</strong>']])}
+${callout('tip','Nothing changes until you click <strong>Apply</strong>. Reflection sends only summarized signals, about 1 cent per run.')}`},
+
+'self-update':{t:'Updates itself',d:'Describe a change and Jarvis has Claude Code build it into its own source, then you review and install. /update or Settings → Improve.',h:()=>`
+${steps([['Describe','<p>Type a change, or click <strong>Build it now</strong> on a feature idea.</p>'],['Snapshot','<p>Jarvis saves a git snapshot of its project folder, the source it was built from (it sets up git on first use).</p>'],['Build','<p>Runs Claude Code headless (<code>claude -p</code>) in that folder with <code>acceptEdits</code> permissions: read, edit and write files there and run <code>swiftc -typecheck</code>, nothing else. Capped at $15 per update.</p>'],['Compile check','<p>If the result does not compile, the change is thrown away automatically.</p>'],['Review','<p>Read Claude Code\'s summary, the files changed and the full diff, then <strong>Install & restart</strong> or <strong>Discard</strong>.</p>']])}
+<p><strong>Undo update</strong> reverts the last installed update and rebuilds. A real update usually takes 2–10 minutes.</p>`},
+
+'iphone-wifi':{t:'iPhone on the same Wi-Fi',d:'The fast, recommended way to ask Jarvis from your phone. Answers usually arrive in 2–5 seconds plus thinking time.',h:()=>`
+<p>Turn on <strong>Settings → iPhone · fast connection on the same Wi-Fi → Answer my iPhone directly</strong>. Jarvis listens on port <code>51789</code>, only for private networks (home Wi-Fi, Tailscale, same-network IPv6), and every request must carry your access code in <code>X-Jarvis-Token</code>. You can make a new code any time.</p>
+<h2>The Shortcut</h2>
+${steps([['Ask for Input',''],['Get Contents of URL','<p>POST to <code>http://&lt;your-mac&gt;.local:51789/ask</code>, header <code>X-Jarvis-Token</code>, Request Body <strong>Form</strong> with field <code>q</code> = Provided Input.</p>'],['Speak Text','<p>Contents of URL.</p>']])}
+${code('bash','curl -X POST http://my-mac.local:51789/ask \\\n  -H "X-Jarvis-Token: $JARVIS_TOKEN" \\\n  --data-urlencode "q=what\'s on my screen?"')}
+<p>Away from home, install Tailscale on both devices and use the Mac's Tailscale address. Anything serious is held for approval at the Mac.</p>`},
+
+'iphone-icloud':{t:'iPhone through iCloud Drive',d:'Siri and Shortcuts without a server: requests and replies are files in iCloud Drive, secured by your Apple ID.',h:()=>`
+<p>Turn on <strong>Settings → iPhone → Take requests from my iPhone</strong>. Jarvis watches <code>iCloud Drive/Jarvis/Requests</code> and writes answers to <code>Jarvis/Replies</code> with the same file name.</p>
+<p>The <strong>Ask Jarvis</strong> Shortcut (setup steps are in Settings) dictates your request, saves it, waits for the reply and reads it aloud. It works with “Hey Siri, Ask Jarvis”, the Home Screen or the Action button.</p>
+<ul><li>Answers are short plain text, made for listening. Follow-ups within 30 minutes continue the same chat; say “new” to start over.</li>
+<li>From the phone, Jarvis can answer, research, read apps, use <code>/claude</code> and run look-only commands.</li>
+<li><strong>Anything that sends, posts, installs or deletes is held</strong> for approval at the Mac, with a notification.</li></ul>
+${callout('warn','Your Mac must be awake with Jarvis running. Requests older than 15 minutes are skipped. Don\'t share the Jarvis iCloud folder.')}`},
+
+'api-reference':{t:'Local API reference',d:'The JSON control connection the Jarvis iPhone app uses: encrypted on port 51790 with signed requests, or the plain port 51789 for the Shortcut and older apps.',h:()=>`
+<h2>Connections</h2>
+${tbl(['Port','Used by','Protection'],[['<code>51790</code> (HTTPS)','The Jarvis iPhone app','TLS with a self-signed certificate made on the Mac; the app pins its SHA-256 fingerprint from the pairing code. Every request is signed.'],['<code>51789</code> (HTTP)','The “Ask Jarvis” Shortcut, older app builds','The access code in <code>X-Jarvis-Token</code>, or a signature. Sent unencrypted on your network.']],1)}
+<h2>Authentication</h2>
+<p>Either header works on both ports:</p>
+<ul><li><strong>Signed (the app):</strong> <code>X-Jarvis-Time</code> (unix seconds), <code>X-Jarvis-Nonce</code> (8–64 characters) and <code>X-Jarvis-Signature</code>: hex HMAC-SHA256, keyed with the access code, of method, request target (path and query), time, nonce and the body's SHA-256 hex, one per line. Accepted within 5 minutes, each nonce once. The code itself never travels.</li>
+<li><strong>Access code (the Shortcut):</strong> <code>X-Jarvis-Token: &lt;access code&gt;</code>.</li></ul>
+<p>A wrong or missing code or signature returns <code>401</code>. Pair the app by scanning the QR code in Settings, which encodes:</p>
+${code('text','jarvis://pair?host=…&port=51789&token=…&tls=51790&fp=<certificate SHA-256>')}
+${callout('note','The certificate lives in <code>~/Library/Application Support/Jarvis/phone-tls.p12</code>. Deleting it makes a new one at the next start; pair the iPhone again after that.')}
+<h2>Ask</h2>
+${tbl(['Endpoint','Body','Returns'],[[m('POST','/ask'),'Form <code>q=…</code>, JSON <code>{"q"}</code> or plain text','Plain-text answer']],1)}
+<h2>Control endpoints</h2>
+${tbl(['Endpoint','Body','Returns'],[
+[m('GET','/api/status'),'','name, busy, routinesRunning, allowUntil, today, month, budget, screenAllowed, battery, questionsToday, routineRunsToday, and <code>now[]</code>: id, kind, title, step, needsYou, approval (itemId, text, detail, canGrant)'],
+[m('POST','/api/now/{id}/decide'),'<code>{"itemId","decision"}</code>: allow, allowHour, deny','Approves any running chat, routine or background task; 409 if the step isn\'t waiting any more'],
+[m('POST','/api/now/{id}/stop'),'','Stops it'],
+[m('GET','/api/screen?w=&q='),'Optional <code>If-None-Match</code>','JPEG at most <code>w</code> pixels wide, quality <code>q</code>, with an <code>ETag</code>; <code>304</code> if the screen hasn\'t changed beyond noise'],
+[m('POST','/api/chat'),'<code>{"text","chatId"?}</code>','<code>{"chatId"}</code>; 409 if still busy'],
+[m('GET','/api/chat/{id}'),'','busy, app, items[]'],
+[m('POST','/api/chat/{id}/decide'),'<code>{"itemId","decision"}</code>: allow, allowHour, deny','<code>{"ok":true}</code>'],
+[m('POST','/api/chat/{id}/stop'),'','<code>{"ok":true}</code>'],
+[m('POST','/api/chat/{id}/new'),'','<code>{"ok":true}</code>'],
+[m('POST','/api/chat/{id}/rate'),'<code>{"itemId","value"}</code>','<code>{"ok":true}</code>'],
+[m('GET','/api/chats'),'','Past chats'],
+[m('POST','/api/chats/{id}/resume'),'','Resumes a past chat'],
+[m('GET','/api/routines'),'','Routines'],
+[m('POST','/api/routines/{id}/run'),'','Runs a routine now'],
+[m('GET','/api/runs'),'','Routine run log'],
+[m('GET','/api/leads'),'','Leads'],
+[m('POST','/api/leads/{id}'),'Status change','Updated lead'],
+[m('POST','/api/allow-hour'),'','Allow changes for 1 hour'],
+[m('GET','/api/screen'),'','JPEG of the screen; 503 without Screen Recording']],1)}
+<h2>Chat item</h2>
+${code('json','{\n  "id": "UUID",\n  "role": "assistant",\n  "text": "…",\n  "risky": false,\n  "status": "done",\n  "canGrant": false,\n  "rating": 0,\n  "detail": "optional"\n}')}
+${callout('note','The Mac keeps up to 20 remote sessions and drops the oldest idle one beyond that.')}`},
+
+overview:{t:'System overview',d:'A native macOS app: SwiftUI and AppKit, one agent loop, direct HTTPS to the Claude API.',h:()=>`
+${code('text',' You ──⌥Space──▶ Glass bar (SwiftUI, floating panel)\n                     │\n                     ▼\n               ChatSession (agent loop)\n                 │            │\n                 │            └──▶ Tools ──▶ macOS (Accessibility, keyboard, mouse,\n                 │                           screenshots, clipboard, open apps/URLs)\n                 ▼\n     Claude API (Haiku 5.5, streaming, HTTPS)\n                 │\n                 ▼\n     Store (memory, rules, history, usage: local JSON) · Keychain (API key)')}
+<h2>Technology</h2>
+${tbl(['Part','Choice'],[['App','Native macOS app, Swift 6 compiler, SwiftUI + AppKit, no Xcode project'],['Minimum macOS','14 (Sonoma)'],['AI model','Claude Haiku 5.5 (<code>claude-haiku-5-5</code>) by default, effort <code>medium</code>. Pick Sonnet 5.5, Opus 5.5 or Fable 5.2, or add any Claude model ID, in Settings → Model'],['AI connection','Messages API over HTTPS with streaming, called directly (no official Swift SDK)'],['Memory use','About 50–60 MB idle, no background server']],1)}
+${callout('note','Why native Swift instead of a Node or Bun backend: Jarvis runs all day, so it has to stay light, even on an 8 GB Mac. A native app with no background server idles at a fraction of the memory.')}`},
+
+'request-flow':{t:'How a request flows',d:'From ⌥Space to a streamed answer and back through the agent loop.',h:()=>`
+${steps([['⌥Space','<p>Jarvis records the frontmost app, window title and selected text, then shows the bar.</p>'],['You type a question','<p>Jarvis builds a message with a <code>&lt;context&gt;</code> block (app, time, selection, clipboard if asked), your question and a screenshot if one was asked for.</p>'],['System prompt','<p>Gives Jarvis its role and rules, plus your memory and active rules.</p>'],['Streaming','<p>The request is streamed to Claude and text appears in the card as it arrives.</p>'],['Agent loop','<p>If Claude calls tools, Jarvis runs them (asking only for serious steps), sends results back and repeats, up to 30 steps.</p>'],['Usage','<p>Each reply\'s token usage is saved and priced at the selected model\'s rates.</p>']])}`},
+
+tools:{t:'Tools',d:'Everything Claude can call from inside Jarvis.',h:()=>`
+${tbl(['Tool','Approval','What it does'],[
+['<code>read_window</code>','No','Lists the target window\'s controls and text with ids'],
+['<code>look_at_screen</code>','No','Screenshot of the target window, at most 1568 px'],
+['<code>click</code>','If serious','Presses a control by id; falls back to a mouse click'],
+['<code>set_text</code>','No','Focuses a field, selects all, types new text'],
+['<code>type_text</code>','With line breaks','Types at the current focus'],
+['<code>press_keys</code>','Return/Enter only','Presses a key or shortcut, e.g. <code>cmd+l</code>'],
+['<code>click_at</code>','If serious','Clicks a point on the last screenshot'],
+['<code>open_app</code>','No','Opens or switches to an app, which becomes the target'],
+['<code>open_url</code>','No','Opens an http(s) link in the default browser'],
+['<code>remember</code> / <code>forget</code>','No (logged, undoable)','Edit memory'],
+['<code>add_rule</code> / <code>remove_rule</code>','No (logged, undoable)','Edit rules'],
+['<code>web_search</code>','No','Server tool; at most 5 per question'],
+['<code>save_lead</code>','No','Saves a lead from a public post; refuses duplicates'],
+['<code>run_command</code>','Changes and destructive','Runs a shell command on your Mac'],
+['<code>ask_claude_code</code>','No (read-only)','Runs your Claude Code in a folder'],
+['<code>search_history</code>','No','Keyword search over past conversations and actions'],
+['<code>add_reminder</code> / <code>complete_reminder</code>','No (undo in History)','Adds a to-do to Apple Reminders, or marks one done'],
+['<code>list_reminders</code>','No','Open to-dos with ids, soonest due first'],
+['<code>add_event</code>','No (undo in History)','Adds an event to Apple Calendar; never invites anyone'],
+['<code>list_events</code>','No','Calendar events between two dates'],
+['<code>add_command</code> / <code>remove_command</code>','No','Creates, updates or deletes your own slash commands'],
+['<code>notify_user</code>','No','Sends a Mac notification; used by routines for urgent items and decisions']],1)}`},
+
+macos:{t:'macOS integration',d:'Which macOS feature backs each capability, and what permission it needs.',h:()=>`
+${tbl(['Need','macOS feature','Permission'],[['Global shortcuts','Carbon hotkeys','None'],['Floating glass bar','Non-activating <code>NSPanel</code> + <code>NSVisualEffectView</code>','None'],['Current app','<code>NSWorkspace</code>','None'],['Selected text, controls','Accessibility API (⌘C fallback for ⌥⇧Space)','Accessibility'],['Paste, typing, clicking','<code>CGEvent</code> keyboard and mouse events','Accessibility'],['Screenshots','<code>screencapture</code> of the target window','Screen Recording'],['Dictation','<code>AVAudioEngine</code> + Speech framework','Microphone, Speech Recognition'],['To-dos and events','EventKit (Apple Reminders and Calendar)','Reminders, Calendars'],['Unread mail for the brief','Apple Events to Mail, only while it is open','Automation'],['API key','Keychain','None'],['Start at login','LaunchAgent','None']],1)}`},
+
+'source-files':{t:'Source files',d:'About 10,000 lines of Swift in mac/sources/, compiled in one swiftc call. Logic is in backend/, views in ui/.',h:()=>`
+${tbl(['Folder','Responsibility'],[
+['<code>main.swift</code>','App shell: menu bar icon, global hotkeys, floating panel, settings window'],
+['<code>backend/agent/</code>','<code>ChatSession</code>: conversation, streaming, agent loop, tools (one file per group), approvals, system prompt, background tasks'],
+['<code>backend/phone/</code>','iPhone app connection: local server, API routes, signing, TLS; the iCloud Drive relay'],
+['<code>backend/store/</code>','Memory, rules, history with undo, usage and cost, conversations, Keychain and sign-in'],
+['<code>backend/system/</code>','Selection, clipboard, events, screenshots, Accessibility controls, shell commands, internet checks'],
+['<code>backend/voice/</code>','Dictation and read-aloud, end of speech, wake word, speaking first'],
+['<code>backend/today/</code>','Reminders and Calendar through EventKit, unread Mail, the morning brief, routines, leads'],
+['<code>backend/learning/</code>','Usage signals, reflection and lessons, self-update through Claude Code'],
+['<code>ui/bar/</code>','Glass bar: capsule, answer card, steps, Today card, background tasks'],
+['<code>ui/settings/</code>','Settings window, one file per page'],
+['<code>ui/overlays/</code>','Quick actions next to selected text, the top-right ring'],
+['<code>ui/common/</code>','Design tokens, glass controls, shared UI state']],1)}`},
+
+privacy:{t:'Data and privacy',d:'What leaves your Mac, and what never does.',h:()=>`
+<h2>Sent to Anthropic</h2>
+<p>Your question, the context you attach (selection, clipboard, screenshot), memory and active rules. For the morning brief: today's events, due to-dos and, if Mail is open and the option is on, each unread message's sender, subject and a short snippet. The brief skips Claude entirely when there's nothing to report.</p>
+<h2>Stays on your Mac</h2>
+<p>Everything in <code>~/Library/Application Support/Jarvis/</code>, plus the API key in the Keychain:</p>
+${code('text','memory.json        rules.json         history.json       usage.json\nconversations.json commands.json      app-styles.json    blocked-apps.json\nblocked-words.json routines.json      routine-runs.json  leads.json\nusage-signals.json suggestions.json')}
+<ul><li>Jarvis puts your previous clipboard back after it pastes.</li><li>No automatic screenshots or recordings: only when you ask, or for a task you started.</li></ul>`},
+
+roadmap:{t:'Roadmap',d:'Built slowly, one phase at a time; each phase ships something usable on its own.',h:()=>`
+${tbl(['Phase','Status','What'],[['1. Assistant over every app','<span class="badge ok">v0.1 built</span>','Glass bar, context, commands, memory, rules, history, usage, agent actions with approval'],['2. To-dos and calendar','<span class="badge ok">Built</span>','Apple Reminders and Calendar through EventKit, the Today card, undo in History'],['3. Gmail filter','<span class="badge">Planned</span>','Sort mail into Important, Needs reply, FYI, Useless; label and archive, never delete'],['4. Daily brief','<span class="badge">Partly built</span>','Morning brief with calendar, to-dos and Apple Mail is built; Gmail and GitHub PRs and CI to come'],['5. Content drafts','<span class="badge">Planned</span>','Release notes from commits, X and LinkedIn drafts in your voice']],1)}
+<h2>Native iPhone app</h2>
+${tbl(['Phase','Status','What'],[['Mac side','<span class="badge ok">Built</span>','JSON control connection, QR pairing, live screen view'],['SwiftUI app','<span class="badge ok">Built</span>','Scan-to-pair, chat, Face ID approvals for anything running on the Mac, routines, leads, screen view, Siri, encrypted signed connection. Source in <code>ios/</code>'],['Widgets and sharing','<span class="badge ok">Built</span>','Home and Lock Screen widget, Live Activity, Share to Jarvis, notifications when Jarvis needs you. Still to come: Control Center button, push notifications']],1)}
+<p>Out of scope: sales and CRM, WhatsApp integration.</p>`},
+
+'improvement-ideas':{t:'Improvement ideas',d:'Open ideas for upcoming versions. Jarvis adds its own suggestions here after reflection; hand any of them to Claude Code to build.',h:()=>`
+<h2>Resume multi-step tasks after network loss</h2>
+<p>When a long task hits a dropped connection or a skipped approval, retry the failed step a few times, keep task state to resume from the last completed step, and continue after a single clear approval.</p>
+<h2>A built-in terminal</h2>
+<p>An embedded terminal panel so commands run inside Jarvis, with the same approval rules and a way to hand a folder to Claude Code.</p>
+<h2>Leads from past conversations</h2>
+<p>Let the lead finder pull prospects and channels mentioned in past chats (for example community servers), rank them and output a plan per lead.</p>`},
+
+'known-limits':{t:'Known limits',d:'Things that are expected to behave this way for now.',h:()=>`
+<ul><li><strong>Permissions may need re-granting after each rebuild</strong> when the app is signed ad hoc.</li>
+<li><strong>The glass is the standard macOS blur.</strong> Apple's Liquid Glass needs macOS 26.</li>
+<li><strong>Jarvis can't appear on the login screen;</strong> macOS doesn't allow it.</li>
+<li><strong>Some web apps hide parts of their interface from Accessibility.</strong> Jarvis falls back to screenshots, which is less precise.</li>
+<li><strong>The cost shown is an estimate.</strong> console.anthropic.com is the source of truth.</li></ul>`}
+};
+
+const order=NAV.flatMap(([,a])=>a), grpOf={};NAV.forEach(([g,a])=>a.forEach(k=>grpOf[k]=g));
+const $=s=>document.querySelector(s), side=$('#side'), main=$('#main'), toc=$('#toc');
+side.innerHTML=NAV.map(([g,a])=>`<div class="grp"><h5>${g}</h5>${a.map(k=>`<a href="#${k}" data-k="${k}">${P[k].t}</a>`).join('')}</div>`).join('');
+const slug=s=>s.toLowerCase().replace(/<[^>]+>/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const cache={};const html=k=>cache[k]||(cache[k]=P[k].h());
+let spy;
+function render(){
+  let k=location.hash.slice(1);let sub=null;
+  if(!P[k]){const hit=order.find(x=>k.startsWith(x+'-')&&P[x]);if(hit){sub=k;k=hit}else k='introduction'}
+  const p=P[k],i=order.indexOf(k),pr=P[order[i-1]],nx=P[order[i+1]];
+  main.innerHTML=`<p class="eye">${grpOf[k]}</p><h1>${p.t}</h1><p class="lede">${p.d}</p>${html(k)}
+  <div class="pager">${pr?`<a href="#${order[i-1]}"><small>Previous</small>${pr.t}</a>`:''}${nx?`<a class="nx" href="#${order[i+1]}"><small>Next</small>${nx.t}</a>`:''}</div>
+  <p class="foot">Jarvis v0.1 · last updated 10 December 2026</p>`;
+  document.title=p.t+' · Jarvis docs';
+  const hs=[...main.querySelectorAll('h2,h3')];
+  hs.forEach(h=>{h.id=k+'-'+slug(h.innerHTML);h.insertAdjacentHTML('beforeend',`<a class="hl" href="#${h.id}" aria-label="Link to this section">#</a>`)});
+  toc.innerHTML=hs.length?`<h6>On this page</h6>`+hs.map(h=>`<a href="#${h.id}" class="${h.tagName==='H3'?'l3':''}">${h.firstChild.textContent}</a>`).join(''):'';
+  side.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+  side.querySelector('a.on')?.scrollIntoView({block:'nearest'});
+  side.classList.remove('open');
+  const t=sub&&document.getElementById(sub);if(t)t.scrollIntoView();else window.scrollTo(0,0);
+  spy?.disconnect();
+  spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}},{rootMargin:'-70px 0px -70% 0px'});
+  hs.forEach(h=>spy.observe(h));
+}
+main.addEventListener('click',e=>{
+  const b=e.target.closest('.copy');if(!b)return;
+  const txt=b.closest('.pre').querySelector('code').innerText;
+  Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent='Copied'},()=>{b.textContent='Select to copy'}).finally(()=>setTimeout(()=>b.textContent='Copy',1600));
+});
+$('#menu').addEventListener('click',()=>side.classList.toggle('open'));
+// search
+const tmp=document.createElement('div');
+const idx=order.map(k=>{tmp.innerHTML=html(k);return{k,t:P[k].t,g:grpOf[k],x:(P[k].d+' '+tmp.textContent).replace(/\s+/g,' ')}});
+const sm=$('#sm'),q=$('#q'),res=$('#res');let sel=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function search(){
+  const v=q.value.trim().toLowerCase();sel=0;
+  const r=!v?idx.slice(0,8).map(o=>({...o,s:o.g})):idx.map(o=>{const ti=o.t.toLowerCase().indexOf(v),xi=o.x.toLowerCase().indexOf(v);if(ti<0&&xi<0)return null;
+    const at=Math.max(0,xi-40),snip=xi<0?o.g:(at?'…':'')+o.x.slice(at,xi+v.length+70);return{...o,sc:ti>=0?0:1,s:snip}}).filter(Boolean).sort((a,b)=>a.sc-b.sc).slice(0,12);
+  const hl=s=>{const e=esc(s);if(!v)return e;const i=e.toLowerCase().indexOf(esc(v));return i<0?e:e.slice(0,i)+'<mark>'+e.slice(i,i+esc(v).length)+'</mark>'+e.slice(i+esc(v).length)};
+  res.innerHTML=r.length?r.map((o,i)=>`<a href="#${o.k}" class="${i?'':'on'}">${hl(o.t)}<small>${hl(o.s)}</small></a>`).join(''):`<div class="empty">No results for “${esc(q.value)}”</div>`;
+}
+const openS=()=>{sm.classList.add('open');q.value='';search();q.focus()},closeS=()=>sm.classList.remove('open');
+$('#sbtn').addEventListener('click',openS);
+sm.addEventListener('click',e=>{if(e.target===sm||e.target.closest('.res a'))closeS()});
+q.addEventListener('input',search);
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sm.classList.contains('open')?closeS():openS();return}
+  if(e.key==='/'&&!sm.classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openS();return}
+  if(!sm.classList.contains('open'))return;
+  const as=[...res.querySelectorAll('a')];
+  if(e.key==='Escape')closeS();
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!as.length)return;sel=(sel+(e.key==='ArrowDown'?1:-1)+as.length)%as.length;as.forEach((a,i)=>a.classList.toggle('on',i===sel));as[sel].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'&&as[sel]){location.hash=as[sel].getAttribute('href');closeS()}
+});
+window.addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

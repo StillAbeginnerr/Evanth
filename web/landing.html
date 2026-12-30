@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis for Mac</title>
+<meta name="claude:search" content="Landing page for Jarvis, a second brain for the Mac that opens over any app as a glass bar, remembers what matters to you and answers by keyboard, voice or iPhone. Visitors watch it answer everyday questions over a dawn wallpaper, switch between days of a student, a professional, a maker and a parent, see its editable memory, and read the privacy policy, roadmap and FAQ. It looks like an Apple-style product page with a glowing cyan ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, calm, confident: an everyday companion, not a work tool
+   IDEA the glass bar floating over your own Mac at dawn: the moment before the day starts, held by a glowing ring
+   PICTURE a dawn wallpaper with layered hills, the glass bar cycling through real daily questions and answering them
+   COLOUR night-to-dawn wallpaper (deep teal #0a2a36 to warm #f3a77a horizon), white or ink page, cyan #22d3ee ring as the one accent
+   TYPE Inter Tight 600-700 display, tight tracking + Inter for text
+   LAYOUT laptop: headline across the top, the desktop scene full width beneath; phone: headline, scene, then single-column bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07090c);--bg2:light-dark(#f4f6f8,#0e1217);--ink:light-dark(#0a0e13,#f1f4f7);--ink2:light-dark(#4a5560,#a7b2bd);--ink3:light-dark(#6b7681,#7d8894);
+--line:light-dark(#e4e8ec,#1f262e);--acc:light-dark(#0e7490,#22d3ee);--accbg:light-dark(#e3f7fb,#0b2830);--card:light-dark(#ffffff,#0f141a);
+--ring:#22d3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:'Inter Tight',Inter,system-ui,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(46px,7.8vw,100px);line-height:.96;font-weight:600;letter-spacing:-.045em}
+h2{font-size:clamp(34px,5vw,60px);line-height:1.02;font-weight:700}
+h3{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink2);max-width:56ch}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:10px}
+kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;padding:2px 8px;background:var(--card);color:var(--ink);white-space:nowrap}
+.ring{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--ring);box-shadow:0 0 14px #22d3ee99,inset 0 0 6px #22d3ee55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;border:1px solid transparent;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.pri:hover{background:color-mix(in srgb,var(--ink) 85%,var(--ring))}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:transparent}.btn.ghost:hover{background:var(--bg2)}
+.btn svg{flex:none}
+.sample{font-size:13px;color:var(--ink3)}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nav nav{display:flex;gap:2px;margin-left:auto}
+.nav nav a{color:var(--ink2);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--ink);background:var(--bg2)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{padding-bottom:0;padding-top:clamp(40px,6vw,88px)}
+.hero .in{display:flex;flex-direction:column}
+.htext{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end}
+.htext h1 span{color:var(--ink3)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.req{margin-top:14px;font-size:14px;color:var(--ink3)}
+.stage{position:relative;margin-top:clamp(40px,6vw,72px);height:clamp(540px,46vw,620px);border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:0 0 0 1px #ffffff14,0 60px 140px -50px #22d3ee66,0 50px 100px -40px #0a2a3699;color:#eef6fa}
+.halo{position:relative}
+.halo::before{content:"";position:absolute;left:50%;top:clamp(40px,6vw,72px);width:min(900px,90%);height:380px;transform:translate(-50%,-30%);background:radial-gradient(closest-side,#22d3ee33,transparent);filter:blur(30px);pointer-events:none;z-index:0}
+.halo>.stage{z-index:1}
+.wall{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#061a24 0%,#0c3445 38%,#2b5d6c 62%,#d98d6a 86%,#f4b88c 100%)}
+.wall svg{position:absolute;inset:0;width:100%;height:100%}
+.mbar{display:flex;align-items:center;gap:20px;height:30px;padding:0 16px;background:#04121a66;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;color:#e3edf2}
+.mbar b{font-weight:600}.mbar .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.mbar .ring{width:14px;height:14px;border-width:2px}
+.app{position:absolute;left:5%;top:60px;width:50%;bottom:70px;border-radius:14px;background:#f7f8fa;color:#1c2630;box-shadow:0 40px 80px -30px #000b;overflow:hidden;font-size:14px;line-height:1.6;transition:opacity .3s}
+.app.dark{background:#10151b;color:#cfd8df}
+.app .tb{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;background:#eceff3;border-bottom:1px solid #dde2e8;font-size:12.5px;color:#5d6976;font-weight:600}
+.app.dark .tb{background:#1a2129;border-color:#26303a;color:#93a1ad}
+.app .tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.app .tb i+i{background:#febc2e}.app .tb i+i+i{background:#28c840;margin-right:10px}
+.app .bd{padding:18px 22px}
+.app h5{margin:0 0 8px;font-size:18px;letter-spacing:-.01em;font-family:'Inter Tight',Inter,sans-serif}
+.app p{margin:0 0 10px;color:inherit;opacity:.85}
+.app .who{font-weight:700;opacity:1;margin-right:6px}
+.app mark{background:#22d3ee55;color:inherit;border-radius:3px;padding:1px 0}
+.app.dark mark{background:#22d3ee40}
+.app .mono{font:13px/1.7 ui-monospace,Menlo,monospace}
+.app .err{color:#ff7b72}
+.gl{position:absolute;right:5%;top:clamp(110px,22%,150px);width:min(580px,56%);border-radius:26px;background:rgba(12,24,34,.5);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);box-shadow:0 40px 90px -30px #000c,inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+.gb{display:flex;align-items:center;gap:14px;padding:18px 20px;font-size:clamp(16px,1.7vw,20px)}
+.gb .ring{width:24px;height:24px}
+.gb .q{flex:1;min-height:1.5em}
+.gb .q::after{content:"";display:inline-block;width:2px;height:1.05em;background:#67e8f9;vertical-align:-.16em;margin-left:2px;animation:bl 1s steps(1) infinite}
+.gb .mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;flex:none}
+.chips{display:flex;gap:8px;padding:0 20px 14px;flex-wrap:wrap}
+.chip{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ans{border-top:1px solid rgba(255,255,255,.14);padding:16px 22px 20px;font-size:clamp(15px,1.3vw,17px);line-height:1.6;color:#e2eef3;transition:opacity .35s,transform .35s}
+.ans.hide{display:none}
+.ans.in{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.acts span{font-size:13px;padding:6px 13px;border-radius:99px;background:rgba(255,255,255,.13);white-space:nowrap}
+.acts span:first-child{background:#22d3ee;color:#04262e;font-weight:600}
+.meta{display:block;margin-top:10px;font-size:13px;color:#9ccbd7}
+.dots{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:8px;height:8px;border-radius:99px;background:#ffffff66;transition:width .3s,background .3s}
+.dots button.on::before{width:26px;background:#fff}
+@keyframes bl{50%{opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 4px #22d3ee66;opacity:.8}}
+.gb .ring{animation:pulse 2.4s ease-in-out infinite}
+/* ways */
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin-top:clamp(40px,5vw,64px)}
+.ways div{padding:22px 20px 22px 0}
+.ways div+div{padding-left:20px;border-left:1px solid var(--line)}
+.ways b{display:block;font:600 17px 'Inter Tight',sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+.ways p{font-size:15px;color:var(--ink2)}
+/* personas */
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:clamp(32px,4vw,48px);padding:6px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);width:max-content;max-width:100%}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:none;font-weight:600;font-size:15px;color:var(--ink2);white-space:nowrap}
+.dayband{position:relative;height:56px;margin:52px 0 44px;border-radius:99px;background:linear-gradient(90deg,#f6c7a1 0%,#c4e6ec 20%,#8fd0de 44%,#f2b48c 68%,#5b5f8f 82%,#16203f 92%,#0a1128 100%);box-shadow:inset 0 1px 0 #ffffff55,0 20px 40px -24px #0a2a3680}
+.dayband .end{position:absolute;top:-26px;font-size:12.5px;color:var(--ink3)}
+.dayband .end.r{right:0}
+.dayband button{position:absolute;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:none;display:grid;place-items:center;padding:0}
+.dayband button::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0005;transition:transform .2s,box-shadow .2s}
+.dayband button[aria-pressed=true]::before{width:16px;height:16px;background:transparent;border:3.5px solid #22d3ee;box-shadow:0 0 14px #22d3ee,0 0 0 4px #ffffff55}
+.dayband button span{position:absolute;top:50px;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dayband button[aria-pressed=true] span{color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0000001f,0 4px 14px -6px #0003}
+.pwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);margin-top:28px;align-items:stretch}
+.pintro{font-size:16px;color:var(--ink2);margin-bottom:14px}
+.mlist{display:grid;gap:8px}
+.mo{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:14px;align-items:start;text-align:left;width:100%;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);transition:border-color .2s,background .2s}
+.mo:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.mo[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.mo time{font:600 20px 'Inter Tight',sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.mo b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.mo small{display:block;font-size:14px;color:var(--ink2);margin-top:2px}
+.how{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);background:var(--bg)}
+.pstage{position:relative;border-radius:26px;overflow:hidden;isolation:isolate;min-height:460px;padding:clamp(56px,6vw,72px) clamp(16px,3vw,36px) 40px;display:flex;align-items:center;color:#eef6fa}
+.pstage .mbar{position:absolute;left:0;right:0;top:0}
+.pstage .gl{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%}
+.pstage .gb{font-size:17px}
+/* memory */
+.mem{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pts{display:grid;gap:22px;margin-top:32px}
+.pts div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
+.pts svg{color:var(--acc);margin-top:2px}
+.pts p{font-size:16px;color:var(--ink2)}.pts strong{color:var(--ink);font-weight:600}
+.win{border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -40px #0a2a3666,0 2px 6px #0000000d;overflow:hidden}
+.wt{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.wt i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.wt i+i{background:#febc2e}.wt i+i+i{background:#28c840}
+.wt span{margin:0 auto;font-size:13px;font-weight:600;color:var(--ink2);padding-right:52px}
+.wb{display:grid;grid-template-columns:150px minmax(0,1fr)}
+.side{padding:12px 8px;border-right:1px solid var(--line);display:grid;gap:2px;align-content:start}
+.side button{display:block;text-align:left;border:0;background:none;padding:9px 12px;border-radius:9px;font-size:14px;color:var(--ink2);min-height:40px}
+.side button[aria-selected=true]{background:var(--accbg);color:var(--acc);font-weight:600}
+.pane{padding:16px 18px 20px;min-height:340px}
+.pane h4{margin:0 0 12px;font-size:15px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row span{flex:1}
+.row small{color:var(--ink3);font-size:13px;white-space:nowrap}
+.tog{width:44px;height:26px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none;transition:background .2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tog[aria-checked=true]{background:#22c3dd}.tog[aria-checked=true]::after{transform:translateX(18px)}
+.addm{display:flex;gap:8px;margin-top:14px}
+.addm input{flex:1;font:16px Inter,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.addm button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px}
+.del{width:32px;height:32px;border:0;background:none;border-radius:8px;color:var(--ink3);flex:none}
+.del:hover{background:var(--bg2);color:var(--ink)}
+/* privacy */
+.priv{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(70% 90% at 100% 0%,#14586a 0%,transparent 60%),light-dark(#061a24,#0b3340);color:#eef4f7;border-block:1px solid light-dark(transparent,#22d3ee33)}
+.priv::after{content:"";position:absolute;z-index:-1;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;border:28px solid #22d3ee;opacity:.12;box-shadow:0 0 120px #22d3ee}
+.priv .lede{color:#a9c0ca}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(36px,5vw,56px)}
+.pg div{padding-top:22px;border-top:1px solid #22d3ee66}
+.pg h3{margin-bottom:8px}
+.pg p{font-size:15.5px;color:#a9c0ca}
+.linkbtn{background:none;border:0;padding:0;color:var(--ring);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.priv .ph2{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.priv .btn.ghost{color:#eef4f7;border-color:#ffffff33}.priv .btn.ghost:hover{background:#ffffff12}
+/* roadmap */
+.rm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.rm div{padding:24px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.soon.new{background:#22d3ee;color:#042a33}
+.soon{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accbg);color:var(--acc);margin-bottom:14px}
+.rm h3{font-size:19px;margin-bottom:8px}
+.rm p{font-size:15px;color:var(--ink2)}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px 0;font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px Inter,sans-serif;color:var(--ink3);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--ink2);font-size:16px;max-width:62ch}
+.hmin{text-align:center;max-width:860px;margin:0 auto}
+.hmin h1{font-size:clamp(44px,7vw,88px)}
+.hmin .lede{margin:24px auto 0;max-width:30em}
+.hmin .cta{justify-content:center}
+.ph.one{display:block}
+.pwrap.one{grid-template-columns:minmax(0,1fr)}
+.pwrap.one .pstage{min-height:460px}
+.pwrap.one .pstage .gl{left:50%;right:auto;width:min(640px,88%);transform:translateX(-50%)}
+.priv .pg h3{font-size:19px}
+/* coda: CTA over a still lake at dusk, footer on the water */
+.coda{background:#050d12;color:#eef4f7;position:relative;overflow:hidden}
+.coda-top{text-align:center;padding:clamp(96px,12vw,152px) max(5vw,16px) clamp(28px,4vw,56px);background:#0a2633}
+.coda h2{font-size:clamp(40px,6.4vw,80px);max-width:14ch;margin:0 auto;color:#fff}
+.coda .lede{color:#c9d8df;margin:18px auto 0}
+.coda .cta{justify-content:center}
+.coda .btn.pri{background:#fff;color:#061a24}.coda .btn.pri:hover{background:#e6fbff}
+.coda .btn.ghost{border-color:#ffffff40;color:#fff}.coda .btn.ghost:hover{background:#ffffff12}
+.lake{display:block;width:100%;height:clamp(240px,34vw,460px);margin-top:-1px}
+.coda-foot{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 32px}
+footer{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px;font-size:15px}
+footer .logo{color:#fff}
+footer .fbrand p{color:#9fb2bc;font-size:15px;margin-top:14px;max-width:30ch}
+footer h5{margin:0 0 14px;font-size:13.5px;font-weight:600;color:#7f939d}
+footer a,footer .linkbtn{display:block;color:#dfe9ee;text-decoration:none;padding:5px 0;font-weight:400;min-height:auto;text-align:left;background:none;border:0;font-size:15px;overflow-wrap:anywhere}
+footer a:hover,footer .linkbtn:hover{color:#22d3ee}
+.fnote{display:block;font-size:13px;color:#7f939d}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(40px,6vw,72px);padding-top:22px;border-top:1px solid #ffffff14;font-size:13.5px;color:#7f939d}
+/* dialogs */
+dialog{width:min(720px,calc(100% - 32px));max-height:min(86vh,860px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 40px 120px -20px #000a}
+dialog::backdrop{background:#04121acc;backdrop-filter:blur(6px)}
+.dh{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--card)}
+.dh h3{font-size:22px}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:20px;line-height:1}
+.db{padding:6px 26px 28px;font-size:15.5px}
+.db h4{margin:24px 0 6px;font-size:16.5px}
+.db p,.db li{color:var(--ink2)}.db ul,.db ol{padding-left:20px}.db li{margin:6px 0}
+.pre{border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow:hidden;margin-top:16px}
+.pre .pt{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.pre pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.7 ui-monospace,Menlo,monospace}
+.copy{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;color:var(--ink2)}
+code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+/* responsive */
+@media(max-width:1060px){.rm,.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.ways{grid-template-columns:repeat(2,minmax(0,1fr))}.ways div:nth-child(3){border-left:0;padding-left:0}.ways div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:900px){.htext,.ph,.mem,.faq{grid-template-columns:minmax(0,1fr)}.pwrap{grid-template-columns:minmax(0,1fr)}.pstage{min-height:0;order:-1}footer{grid-template-columns:repeat(3,minmax(0,1fr))}footer>div:first-child{grid-column:1/-1}.nav nav a.o{display:none}}
+@media(max-width:640px){.nav nav{display:none}.nav .btn{margin-left:auto}
+ .hero{padding-top:28px}.htext{display:contents}.htext h1{order:0;font-size:clamp(38px,11vw,46px)}.stage{order:1;margin-top:20px;border-radius:22px}.htext>div{order:2;margin-top:28px}.ways{order:3}
+ .app{left:10px;right:10px;width:auto;top:40px;bottom:auto;height:150px;font-size:12.5px}.app .bd{padding:10px 14px}.app h5{font-size:15px;margin-bottom:4px}.stage{height:auto;padding-bottom:44px}.mbar>span:not(.r){display:none}.stage .gl{position:relative;top:auto;right:auto;left:auto;margin:92px 10px 0;width:auto}.gb{padding:14px 16px}.chips{padding:0 16px 12px}.ans{padding:14px 16px 16px}.dots{bottom:4px}
+ .ways{grid-template-columns:minmax(0,1fr)}.ways div,.ways div+div{padding:18px 0;border-left:0}.ways div+div{border-top:1px solid var(--line)}
+ .tabs{border-radius:20px;width:100%}.tabs button{flex:1 1 40%;padding:0 12px}
+ .rm,.pg{grid-template-columns:minmax(0,1fr)}.wb{grid-template-columns:minmax(0,1fr)}.side{display:flex;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side button{flex:none}
+ .mo{grid-template-columns:minmax(0,1fr);gap:4px}footer{grid-template-columns:repeat(2,minmax(0,1fr))}.pstage{padding:46px 12px 16px;border-radius:22px;min-height:0}.htext .btn.ghost{display:none}.htext .lede{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Jarvis home"><span class="ring" aria-hidden="true"></span>Jarvis</a>
+  <nav aria-label="Sections"><a href="#days">Your day</a><a href="#privacy">Your control</a><a href="#faq" class="o">Questions</a></nav>
+  <a class="btn pri" href="#get" data-open="dl">Download</a>
+</header>
+
+<main>
+<section class="band hero" id="top">
+  <div class="in">
+    <div class="hmin">
+      <h1>A calm second mind <span>for your Mac.</span></h1>
+      <p class="lede">It remembers the small things. It never acts without asking.</p>
+      <div class="cta"><a class="btn pri" href="#get" data-open="dl"><svg width="16" height="18" viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><path d="M13.3 10.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9-.8 0-1.9-.8-3.1-.8C3.7 5.3 2.2 6.2 1.4 7.7c-1.7 2.9-.4 7.2 1.2 9.6.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.3.9-1.3 1.3-2.6 1.3-2.7 0 0-2.7-1-2.7-4.1zM11 3.4c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#privacy">How it keeps you safe</a></div>
+    </div>
+
+    <div class="halo"><div class="stage" id="stage" aria-label="Jarvis answering everyday questions over a Mac desktop">
+      <div class="wall" aria-hidden="true"><svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMax slice" id="hills"></svg></div>
+      <div class="mbar" aria-hidden="true"><b id="appname">Notes</b><span>File</span><span>Edit</span><span>View</span><span class="r"><span class="ring"></span><span id="clock">Tue 8:40</span></span></div>
+      <div class="app" id="app" aria-hidden="true"></div>
+      <div class="gl" aria-live="polite">
+        <div class="gb"><span class="ring" aria-hidden="true"></span><span class="q" id="hq"></span><span class="mic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8f6fa" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span></div>
+        <div class="chips" id="hchips"></div>
+        <div class="ans hide" id="hans"></div>
+      </div>
+      <div class="dots" id="dots" role="tablist" aria-label="Example moments"></div>
+    </div></div>
+
+      </div>
+</section>
+
+<section class="band" id="days">
+  <div class="in">
+    <div class="ph one"><h2>Your day, a little lighter.</h2></div>
+    <div class="tabs" role="tablist" aria-label="Choose a day" id="tabs"></div>
+    <div class="dayband" id="dayband" aria-label="The moments of this day, from morning to night"></div>
+    <div class="pwrap one">
+      <p id="pintro" hidden></p><div id="mlist" hidden></div>
+      <div class="pstage" id="pstage"><div class="mbar" aria-hidden="true"><b id="papp">Notes</b><span class="r"><span class="ring"></span><span id="ptime">8:40</span></span></div>
+        <div class="wall" aria-hidden="true"><svg viewBox="0 0 1200 680" preserveAspectRatio="xMidYMax slice" class="hills2"></svg></div>
+        <div class="gl" aria-live="polite">
+          <div class="gb"><span class="ring" aria-hidden="true"></span><span class="q" id="pq" style="white-space:normal"></span></div>
+          <div class="chips" id="pchips"></div>
+          <div class="ans" id="pans"></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample" style="margin-top:14px">Examples.</p>
+  </div>
+</section>
+
+
+<section class="band priv" id="privacy">
+  <div class="in">
+    <div class="ph2">
+      <h2>You're always in control.</h2>
+      <button class="btn ghost" type="button" data-open="policy">Privacy policy</button>
+    </div>
+    <div class="pg">
+      <div><h3>It asks first</h3><p>Nothing is sent, paid or deleted without your OK.</p></div>
+      <div><h3>It stops instantly</h3><p>Press ⌥ Esc and everything stops.</p></div>
+      <div><h3>It stays on your Mac</h3><p>Your memories live here, not on a server.</p></div>
+      <div><h3>It forgets on request</h3><p>Delete anything, any time.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="faq">
+  <div class="in faq">
+    <div><h2>Questions</h2></div>
+    <div>
+      <details><summary>Will it do things without me?</summary><p>Small steps, like typing into a field, yes. Anything that sends, posts, pays or deletes waits for you to press Allow. ⌥ Esc stops everything at once.</p></details>
+      <details><summary>Is it always listening?</summary><p>No. Only if you turn on “Hey Jarvis”, and even then speech is understood on your Mac, not in the cloud.</p></details>
+      <details><summary>Where does my information go?</summary><p>It stays on your Mac. To answer, only your question and what it needs are sent to Claude. You can delete any memory, any time.</p></details>
+      <details><summary>What does it cost?</summary><p>Cents a day. It uses your own Claude key, and warns you before a monthly budget you set.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="coda" id="get">
+  <div class="coda-top">
+    <h2>Start with one small thing.</h2>
+    <div class="cta"><button class="btn pri" type="button" data-open="dl">Download for Mac</button><a class="btn ghost" href="index.html">Read the docs</a></div>
+  </div>
+  <svg class="lake" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2633"/><stop offset=".75" stop-color="#2c5a66"/><stop offset="1" stop-color="#c98a6c"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5f68"/><stop offset=".35" stop-color="#0d2630"/><stop offset="1" stop-color="#050d12"/></linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16343a"/><stop offset="1" stop-color="#07171b"/></linearGradient>
+      <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="7"/></filter>
+      <g id="ridge">
+        <path d="M0 96 C 90 78 170 92 250 84 C 340 74 400 104 470 132 C 540 160 590 204 650 236 C 680 250 700 258 720 260 L0 260 Z" fill="url(#hill)"/>
+        <path d="M720 260 C 748 257 772 248 800 232 C 860 200 920 164 990 138 C 1060 112 1120 96 1200 86 C 1280 76 1360 70 1440 74 L1440 260 Z" fill="url(#hill)"/>
+        <path d="M0 176 C 120 160 230 186 340 204 C 450 222 560 246 720 260 L0 260 Z" fill="#06141a" opacity=".75"/>
+        <path d="M1440 168 C 1320 156 1200 178 1080 200 C 960 222 860 246 720 260 L1440 260 Z" fill="#06141a" opacity=".75"/>
+      </g>
+    </defs>
+    <rect width="1440" height="260" fill="url(#sky)"/>
+    <rect y="260" width="1440" height="260" fill="url(#water)"/>
+    <circle cx="720" cy="226" r="22" fill="none" stroke="#22d3ee" stroke-width="10" filter="url(#glow)" opacity=".7"/>
+    <circle cx="720" cy="226" r="22" fill="none" stroke="#22d3ee" stroke-width="5"/>
+    <use href="#ridge"/>
+    <g opacity=".45" transform="translate(0 520) scale(1 -1)">
+      <circle cx="720" cy="226" r="22" fill="none" stroke="#22d3ee" stroke-width="5"/>
+      <use href="#ridge"/>
+    </g>
+    <g stroke="#cfe9f0" stroke-linecap="round" opacity=".14">
+      <path d="M560 300h90M790 306h70M660 322h120M520 340h60M840 352h110M610 372h70M740 392h150M480 420h90M900 432h80M650 456h130"/>
+    </g>
+  </svg>
+  <div class="coda-foot">
+    <footer>
+      <div class="fbrand"><a class="logo" href="#top"><span class="ring" aria-hidden="true"></span>Jarvis</a><p>A second mind for your Mac.</p></div>
+      <div><h5>Jarvis</h5><a href="#days">Your day</a><a href="#privacy">Your control</a><a href="#faq">Questions</a></div>
+      <div><h5>Resources</h5><a href="index.html">Documentation</a><a href="#faq">FAQ</a><button class="linkbtn" type="button" data-open="dl">Download</button><button class="linkbtn" type="button" data-open="policy">Privacy policy</button></div>
+      <div><h5>Connect</h5><a href="mailto:hello@jarvis.example">hello@jarvis.example</a><span class="fnote">Sample address</span></div>
+    </footer>
+    <div class="legal"><span>© 2026 Jarvis · Early access</span><span>Built on Claude by Anthropic</span></div>
+  </div>
+</section>
+</main>
+
+<dialog id="dl" aria-labelledby="dlt">
+  <div class="dh"><h3 id="dlt">Get Jarvis</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <p>Jarvis is in early access. For now you install it by building it on your Mac, which takes about a minute.</p>
+    <ol>
+      <li>Install Apple's command line tools if you don't have them yet.</li>
+      <li>In the Jarvis folder, run the build script. It installs Jarvis into Applications in your home folder.</li>
+      <li>Open Jarvis, then add your Claude API key in Settings. It's stored in the Keychain.</li>
+      <li>Allow Accessibility when macOS asks, so Jarvis can see and use your apps. Screen Recording is optional.</li>
+    </ol>
+    <div class="pre"><div class="pt"><span>Terminal</span><button class="copy" type="button" id="copy">Copy</button></div><pre id="cmd">xcode-select --install
+./mac/build.sh
+open ~/Applications/Jarvis.app</pre></div>
+    <p style="margin-top:16px">Then press <kbd>⌥ Space</kbd> anywhere.</p>
+  </div>
+</dialog>
+
+<dialog id="policy" aria-labelledby="pt">
+  <div class="dh"><h3 id="pt">Privacy policy</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <p class="sample" style="margin-top:14px">Preview policy for early access · Effective 10 December 2026</p>
+    <h4>The short version</h4>
+    <p>Jarvis runs on your Mac. Your memory, rules and history stay there. To answer you, Jarvis sends what it needs to Anthropic's Claude API using your own key. Nothing is sold or shared for advertising.</p>
+    <h4>What stays on your Mac</h4>
+    <ul><li>Memory, rules, custom commands and settings</li><li>Conversations and the history of what Jarvis did, kept for up to 180 days or 1,000 conversations</li><li>Usage figures and the signals it uses to suggest improvements, such as thumbs up and down</li><li>Your Claude API key, stored in the macOS Keychain, never in a file</li></ul>
+    <h4>What is sent to Anthropic</h4>
+    <p>Your question, the context you attach (selected text, clipboard, or a screenshot when you ask), your memory and active rules, and, when you refer back, only the matching parts of past conversations. This is processed under Anthropic's API terms and privacy policy. If web search is on, the search runs through the same API.</p>
+    <h4>Your microphone and screen</h4>
+    <p>The microphone is used while you dictate, or for the optional “Hey Jarvis” wake word. Speech is turned into text on your Mac. Jarvis takes no automatic screenshots or recordings: a screenshot is taken only when you ask, or for a task you started.</p>
+    <h4>Permissions</h4>
+    <p>Accessibility lets Jarvis read and use the controls of your apps. Screen Recording is optional and is used only for screenshots you ask for. You can turn either off in System Settings at any time.</p>
+    <h4>Apps it won't touch</h4>
+    <p>Password managers are blocked by default, along with any window whose title mentions banking, PayPal, passwords or wallets. You can add your own apps and words.</p>
+    <h4>Your iPhone</h4>
+    <p>Requests from your iPhone go through your own iCloud Drive, or straight to your Mac on your private network, protected by an access code you control.</p>
+    <h4>Your choices</h4>
+    <p>You can see, edit and delete every memory and rule, clear all past conversations from History, and remove the API key from Settings. Deleting the app and its folder in Application Support removes everything it stored.</p>
+    <h4>Changes and contact</h4>
+    <p>If this policy changes, the new version will be posted here with a new date. Questions: hello@jarvis.example (sample address).</p>
+  </div>
+</dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hills: layered dawn landscape */
+const hills=(svg,seed)=>{
+  let s=seed,st='';const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<60;i++)st+=`<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*300).toFixed(0)}" r="${(r()*1.2+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.5+.15).toFixed(2)}"/>`;
+  const layer=(y,amp,c1,c2,edge)=>{let d=`M0 ${y}`;for(let x=0;x<=1200;x+=150)d+=` Q ${x+75} ${y-amp*(r()*.8+.4)} ${x+150} ${y+amp*(r()-.5)*.6}`;d+=' L1200 680 L0 680Z';return `<path d="${d}" fill="url(#${c1})"/><path d="${d}" fill="none" stroke="${edge}" stroke-opacity=".35" stroke-width="1.5"/>`};
+  svg.innerHTML=`<defs><radialGradient id="sun${seed}" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="a${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6f7c"/><stop offset="1" stop-color="#173f4c"/></linearGradient>
+  <linearGradient id="b${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4b58"/><stop offset="1" stop-color="#0d2a35"/></linearGradient>
+  <linearGradient id="c${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3240"/><stop offset="1" stop-color="#061720"/></linearGradient></defs>
+  ${st}<ellipse cx="600" cy="560" rx="620" ry="260" fill="url(#sun${seed})"/>${layer(500,70,'a'+seed,0,'#ffd2a6')}${layer(570,60,'b'+seed,0,'#ffc79a')}${layer(630,50,'c'+seed,0,'#f6b58a')}`;
+};
+hills($('hills'),11);document.querySelectorAll('.hills2').forEach((s,i)=>hills(s,23+i*17));
+
+/* hero: rotating everyday moments */
+const scenes=[
+ {app:'Notes',time:'Tue 8:40',win:{t:'Biology · Lecture 7',h:'Cellular respiration',b:'<p>Glycolysis happens in the cytoplasm and gives a net 2 ATP.</p><p><mark>The Krebs cycle and the electron transport chain run in the mitochondria. The inner membrane folds into cristae, which gives far more surface for ATP synthase.</mark></p><p>Next week: photosynthesis.</p>'},chips:['Notes','Biology lecture · selected'],q:'quiz me on this before class',a:'Question 1 of 5. Which part of the cell makes most of its ATP, and why does the inner membrane fold?',acts:['Answer','Hint','Skip'],meta:'Study mode'},
+ {app:'Slack',time:'Tue 10:20',win:{t:'#launch',h:'#launch',b:'<p><mark><span class="who">Maya</span>So we go with the shorter sign-up flow?</mark></p><p><mark><span class="who">Dev</span>Yes, option B. Who has screen 3 copy?</mark></p><p><mark><span class="who">Maya</span>@you, by Thursday? I will check pricing.</mark></p><p style="opacity:.5">83 more messages</p>'},chips:['Slack','#launch · 86 messages'],q:'what did they decide, and what is on me?',a:'They chose the shorter sign-up flow. You own the copy for screen 3 by Thursday. Pricing is still open; Maya is checking it.',acts:['Copy','Shorter','New'],meta:'Summary of 86 messages'},
+ {app:'Messages',time:'Tue 12:35',win:{t:'Family',h:'Family',b:'<p><span class="who">Ravi</span>Who is bringing what on Sunday?</p><p><mark><span class="who">Mum</span>क्या तुम सब रविवार को आ रहे हो? मैं बिरयानी बना रही हूँ।</mark></p>'},chips:['Messages','Family · selected'],q:'translate this and help me reply warmly',a:'Mum asks: “Are you all coming on Sunday? I’m making biryani.”\nA reply: “Yes, all four of us! Can’t wait. Shall we bring dessert?”',acts:['Paste into Messages','Copy','New'],meta:'Translated from Hindi'},
+ {app:'Terminal',time:'Tue 15:10',dark:1,win:{t:'zsh',h:'',b:'<p class="mono">$ npm run dev</p><p class="mono"><mark><span class="err">Error: listen EADDRINUSE: address already in use :::3000</span><br>    at Server.setupListenHandle (node:net:1817:16)</mark></p><p class="mono">$ </p>'},chips:['Terminal','Error output · selected'],q:'why is this failing?',a:'Port 3000 is still held by an old node process. Stop it, or start the server on 3001. Want me to check what’s using the port?',acts:['Copy','New'],meta:'From the selected error'},
+ {app:'Safari',time:'Tue 21:30',win:{t:'Lemon drizzle cake',h:'Lemon drizzle cake',b:'<p>Serves 8 · 50 minutes</p><p>225 g butter, 225 g caster sugar, 4 eggs, 225 g self-raising flour, zest of 2 lemons.</p>'},chips:['Safari'],q:'what did I say I would send Sam this week?',a:'The photos from Saturday and the recipe for the lemon cake. You said both by Friday.',acts:['Copy','New'],meta:'Found in 2 past conversations'}
+];
+const hq=$('hq'),hans=$('hans'),hch=$('hchips'),dots=$('dots');
+dots.innerHTML=scenes.map((s,i)=>`<button type="button" role="tab" aria-label="Example ${i+1}: ${esc(s.app)}"></button>`).join('');
+let si=0,timer=null,typing=null;
+const ansHTML=s=>`${esc(s.a).replace(/\n/g,'<br>')}<div class="acts">${s.acts.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${s.meta?`<span class="meta">${esc(s.meta)}</span>`:''}`;
+const show=i=>{
+  clearTimeout(timer);clearInterval(typing);si=(i+scenes.length)%scenes.length;const s=scenes[si];
+  $('appname').textContent=s.app;const aw=$('app');aw.className='app'+(s.dark?' dark':'');aw.innerHTML=`<div class="tb"><i></i><i></i><i></i>${esc(s.win.t)}</div><div class="bd">${s.win.h?`<h5>${esc(s.win.h)}</h5>`:''}${s.win.b}</div>`;$('clock').textContent=s.time;
+  hch.innerHTML=s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+  [...dots.children].forEach((d,k)=>{d.classList.toggle('on',k===si);d.setAttribute('aria-selected',k===si)});
+  hans.classList.add('hide');
+  const done=()=>{hans.innerHTML=ansHTML(s);hans.classList.remove('hide');hans.classList.remove('in');void hans.offsetWidth;hans.classList.add('in');if(!reduce)timer=setTimeout(()=>show(si+1),5200)};
+  if(reduce){hq.textContent=s.q;done();return}
+  let n=0;hq.textContent='';
+  typing=setInterval(()=>{n++;hq.textContent=s.q.slice(0,n);if(n>=s.q.length){clearInterval(typing);timer=setTimeout(done,350)}},38);
+};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...dots.children].indexOf(b))});
+show(0);
+
+/* personas */
+const P=[
+ {id:'student',name:'Students',intro:'Lectures, deadlines, too many tabs. Jarvis keeps hold of the whole term, so revision starts from what you know.',m:[
+  {t:'8:40',h:'Ten minutes before class',s:'Select your notes, start a quick quiz',how:'/study',app:'Notes',q:'quiz me on these notes',a:'Question 1 of 5: Which part of the cell makes most of its ATP? Take your time. I’ll tell you what you missed at the end.'},
+  {t:'11:15',h:'A paragraph that makes no sense',s:'Select it in the PDF and ask',how:'⌥ Space',app:'Preview',q:'explain this like I’m new to it',a:'It says students who space out revision remember more than those who cram, even with the same total hours. The “spacing effect” is the name for it.'},
+  {t:'16:00',h:'The deadline you half remember',s:'It searches what you told it',how:'Memory',app:'Safari',q:'when did I say the lab report is due?',a:'Thursday at 5 pm. You mentioned it on Monday, and said the graphs still needed labels.'},
+  {t:'23:10',h:'One last pass on the essay',s:'Select a paragraph, press Fix',how:'Quick action',app:'Pages',q:'Fix',a:'Fixed four things: two commas, “affect” to “effect”, and a sentence that ran on. Pasted over your text. ⌘Z undoes it.'}]},
+ {id:'work',name:'Professionals',intro:'Meetings, threads, a full inbox. Jarvis catches what slipped past you, and writes back sounding like you.',m:[
+  {t:'8:30',h:'It speaks first',s:'Your morning brief, as the Mac wakes',how:'Morning brief',app:'Jarvis',q:'Good morning',a:'Good morning. Stand-up at 9:30, then lunch with Priya at 1. Two to-dos due: the Q3 deck and the invoice for Northwind. One email needs you: Maya wants a yes on pricing by noon. The rest can wait.'},
+  {t:'10:20',h:'A thread you missed',s:'Select it and press ⌥⇧Space',how:'⌥ ⇧ Space',app:'Slack',q:'Summarize',a:'Decided: the shorter sign-up flow. Yours: copy for screen 3 by Thursday. Open: pricing, which Maya is checking.'},
+  {t:'14:05',h:'A reply in the right tone',s:'It writes for the app you’re in',how:'/reply',app:'Mail',q:'yes to Thursday, ask for the agenda',a:'Hi Priya,\nThursday works well for me. Could you send the agenda beforehand so I can come prepared?\nBest,\nAlex'},
+  {t:'17:40',h:'Research while you work',s:'Start with & and keep going',how:'Background',app:'Notion',q:'& compare three CRM tools for a team of 10',a:'Done in the background. A table of price per seat, setup time and integrations, with sources from each vendor’s site.'}]},
+ {id:'make',name:'Makers',intro:'Code, chapters, posts. Jarvis remembers your project as well as you do, so you can stay in the flow.',m:[
+  {t:'9:30',h:'An error before coffee',s:'Select the output and ask',how:'/explain',app:'Terminal',q:'why is this failing?',a:'Port 3000 is still held by an old node process. Stop it, or start the server on 3001.'},
+  {t:'12:00',h:'Where is that in the code?',s:'Ask your codebase, read-only',how:'/claude',app:'Cursor',q:'/claude where do we send the welcome email?',a:'In mail/welcome.ts, sendWelcome(), called from signup.ts right after the account is saved.'},
+  {t:'15:30',h:'Your story, kept straight',s:'It remembers your characters',how:'Memory',app:'Pages',q:'what have I decided about Mara so far?',a:'She’s left-handed, hates the sea, and never says her brother’s name. You added the last one on Tuesday.'},
+  {t:'18:00',h:'Share what you made',s:'Select today’s notes, get a post',how:'⌥ Space',app:'X',q:'turn this into a post',a:'Shipped dark mode today. Every screen, every chart, and it follows your system setting. Took three tries to get the shadows right.'}]},
+ {id:'home',name:'Home & family',intro:'Meals, messages, the hundred little things. Jarvis holds on to them so you can be with the people in front of you.',m:[
+  {t:'7:50',h:'Hands full in the kitchen',s:'Just ask out loud',how:'Hey Jarvis',app:'Jarvis',q:'Hey Jarvis, what can I make with eggs, spinach and leftover rice?',a:'Egg fried rice with spinach, in about 15 minutes. Fry the rice hot first, then push it aside for the eggs. Want the steps read out?'},
+  {t:'12:35',h:'The family group chat',s:'Translate and reply in one go',how:'Translate',app:'Messages',q:'translate this and help me reply warmly',a:'Mum asks: “Are you all coming on Sunday? I’m making biryani.” A reply: “Yes, all four of us! Shall we bring dessert?”'},
+  {t:'18:15',h:'A thought on the way home',s:'Said once to your iPhone',how:'iPhone',app:'Siri',q:'Ask Jarvis: remember Leo needs football boots, size 4',a:'Got it. I’ll remember Leo needs size 4 football boots.'},
+  {t:'21:30',h:'What did I promise?',s:'It looks back through the week',how:'Memory',app:'Jarvis',q:'what did I say I’d do for people this week?',a:'Send Sam the Saturday photos, bake for the school sale on Friday, and call your mum back about Sunday.'}]}
+];
+let pi=0,mi=0,ptype=null,animate=false;
+const tabs=$('tabs');
+tabs.innerHTML=P.map((p,i)=>`<button role="tab" id="t-${p.id}" aria-selected="${i===0}" type="button">${esc(p.name)}</button>`).join('');
+const renderP=(a)=>{animate=!!a;
+  const p=P[pi];$('pintro').textContent=p.intro;
+  $('mlist').innerHTML=p.m.map((m,k)=>`<button class="mo" type="button" aria-pressed="${k===mi}"><time>${esc(m.t)}</time><span><b>${esc(m.h)}</b><small>${esc(m.s)}</small><span class="how">${esc(m.how)}</span></span></button>`).join('');
+  const pos=t=>{const [h,mm]=t.split(':').map(Number);return Math.min(97,Math.max(3,((h+mm/60)-6)/18*100))};
+  $('dayband').innerHTML='<span class="end">6 am</span><span class="end r">Midnight</span>'+p.m.map((m,k)=>`<button type="button" style="left:${pos(m.t)}%" aria-pressed="${k===mi}" aria-label="${esc(m.t)}: ${esc(m.h)}"><span>${esc(m.t)}</span></button>`).join('');
+  const m=p.m[mi];
+  $('papp').textContent=m.app;$('ptime').textContent=m.t;
+  $('pchips').innerHTML=`<span class="chip">${esc(m.how)}</span>`;
+  const pa=$('pans'),pq=$('pq');clearInterval(ptype);
+  pa.innerHTML=esc(m.a).replace(/\n/g,'<br>');
+  if(reduce||!animate){pq.textContent=m.q;return}
+  pa.classList.add('hide');let n=0;pq.textContent='';
+  ptype=setInterval(()=>{n+=2;pq.textContent=m.q.slice(0,n);if(n>=m.q.length){clearInterval(ptype);pa.classList.remove('hide','in');void pa.offsetWidth;pa.classList.add('in')}},24);
+  [...tabs.children].forEach((b,i)=>b.setAttribute('aria-selected',i===pi));
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pi=[...tabs.children].indexOf(b);mi=0;renderP(1)});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;pi=(pi+(e.key==='ArrowRight'?1:-1)+P.length)%P.length;mi=0;renderP(1);tabs.children[pi].focus()});
+$('mlist').addEventListener('click',e=>{const b=e.target.closest('.mo');if(!b)return;mi=[...$('mlist').children].indexOf(b);renderP(1)});
+$('dayband').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=[...$('dayband').querySelectorAll('button')].indexOf(b);renderP(1)});
+renderP();
+
+
+/* dialogs */
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]');if(o){e.preventDefault();const d=$(o.dataset.open);if(d&&d.showModal)d.showModal();return}
+  if(e.target.closest('[data-close]'))e.target.closest('dialog').close();
+  if(e.target.tagName==='DIALOG')e.target.close();
+});
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('cmd').innerText);b.textContent='Copied'}catch(err){b.textContent='Select to copy'}setTimeout(()=>{b.textContent='Copy'},1800)});
+}
+</script>
+</body>
+</html>

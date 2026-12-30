@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarvis for Mac launch</title>
+<meta name="claude:search" content="Launch page for Jarvis, an AI assistant that runs your Mac for you while you are away from it: you speak or text from your iPhone and the Mac clicks, types and finishes the job, asking before anything serious. Visitors watch a MacBook carry out a task on its own while a real iPhone app screenshot approves it, then see the ways to ask, the phone app screens, safety, privacy and a coming-soon waitlist form. Like a hands-free Mac automation or AI agent product homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a calm product launch for careful people; control and safety first, few words
+   IDEA one day on your own Mac, dawn to night: the sky behind the glass bar turns as the day goes, the cyan ring is the only light that stays
+   PICTURE a full-width Mac desktop whose sky, sun and moon move through four moments; the glass bar plays each one (brief, summarize, ask-before-send, study)
+   COLOUR white or near-black page; sky gradients from dawn peach #f4b88c to night teal #06141d; Jarvis cyan #22d3ee as the one accent
+   TYPE Inter Tight 600-700 display + Inter text (Jarvis's own)
+   LAYOUT laptop: headline and buttons across the top, the day scene full width beneath, four time tabs under it; phone: headline, scene, tabs, then single-column bands */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#07090c);--bg2:light-dark(#f3f6f8,#0e1217);--ink:light-dark(#0a0e13,#eef2f5);--ink2:light-dark(#4a5560,#a7b2bd);--ink3:light-dark(#66717c,#808b97);
+--line:light-dark(#e3e8ec,#1f262e);--acc:light-dark(#0e7490,#22d3ee);--accbg:light-dark(#e2f7fb,#0b2830);--card:light-dark(#ffffff,#0f141a);--cy:#22d3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+h1,h2,h3{margin:0;font-family:'Inter Tight',Inter,system-ui,sans-serif;text-wrap:balance}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1;font-weight:600;letter-spacing:-.04em}
+h2{font-size:clamp(32px,4.2vw,50px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink2);max-width:52ch}
+.muted{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink3)}
+a{color:var(--acc)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+kbd{font:600 .82em Inter,sans-serif;border:1px solid currentColor;border-bottom-width:2px;border-radius:6px;padding:0 .4em;white-space:nowrap;opacity:.85}
+.ring{display:inline-block;flex:none;width:22px;height:22px;border-radius:50%;border:3px solid var(--cy);box-shadow:0 0 12px #22d3ee99,inset 0 0 5px #22d3ee66}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;white-space:nowrap;transition:background .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:color-mix(in srgb,var(--ink) 82%,var(--cy))}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--bg2)}
+/* launch strip + nav */
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px 'Inter Tight',sans-serif;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nav nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+.nav nav a{flex:none;color:var(--ink2);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:10px}
+.nav nav a:hover{color:var(--ink);background:var(--bg2)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,84px);padding-bottom:clamp(40px,5vw,72px)}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.req{margin-top:14px;font-size:14px;color:var(--ink3)}
+/* hands-free hero */
+.hf{position:relative;overflow:hidden;isolation:isolate;color:#eef4f7;background:linear-gradient(180deg,#02060a 0%,#061620 40%,#0c3445 72%,#2b5d6c 92%,#6f6f7a 100%);padding-top:clamp(48px,7vw,104px);padding-bottom:0}
+.hf::before{content:"";position:absolute;z-index:-1;left:50%;top:38%;width:min(1100px,120%);height:640px;transform:translateX(-50%);background:radial-gradient(closest-side,#22d3ee30,transparent);pointer-events:none}
+.hf .lede{color:#b5cad3;max-width:46ch}
+.hf h1{font-size:clamp(44px,7.6vw,96px);letter-spacing:-.045em;line-height:.96;max-width:12ch}
+.hf .htop{align-items:end}
+.hf .btn.pri{background:#eef4f7;color:#061620}
+.hf .btn.pri:hover{background:#fff}
+.hf .btn.ghost{color:#eef4f7;border-color:#ffffff38}
+.hf .btn.ghost:hover{background:#ffffff14}
+.hf .req{color:#8fa9b4}
+.where{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-size:16px;color:#d7e6ec}
+.where svg{color:var(--cy);flex:none}
+.where b{color:#fff;font-weight:600}
+.rig{position:relative;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;padding-bottom:clamp(30px,4vw,56px)}
+.mac{position:relative;width:min(100%,980px);margin-right:clamp(0px,19vw,270px)}
+.lid{position:relative;border-radius:22px 22px 0 0;background:#0b0f13;padding:clamp(8px,1.2vw,16px);box-shadow:0 0 0 1.5px #2b343d,0 60px 120px -40px #000}
+.scrn{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:6px;background:#061a24}
+.base{height:clamp(12px,1.6vw,20px);margin:0 -6%;border-radius:0 0 18px 18px;background:linear-gradient(180deg,#c9d2d9,#7d8892);box-shadow:0 30px 50px -20px #000c}
+.base::before{content:"";display:block;width:16%;height:40%;margin:0 auto;border-radius:0 0 10px 10px;background:#9aa5ae}
+.tag{position:absolute;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#d7e6ec;white-space:nowrap}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.mac .tag{top:-34px;left:4px}
+.hph{position:absolute;right:max(0px,calc(50% - 600px));bottom:clamp(10px,2vw,30px);width:clamp(150px,21vw,280px)}
+.hph .tag{top:-34px;left:8px}
+.hph .dev{width:100%;aspect-ratio:auto;border-radius:clamp(26px,3.6vw,46px);padding:clamp(6px,.8vw,10px);box-shadow:0 0 0 2px #2a333c,0 50px 100px -30px #000,0 0 80px -20px #22d3ee66}
+.hph .shot{position:relative;border-radius:clamp(20px,3vw,38px);overflow:hidden;background:#f2f2f7}
+.hph .shot img{display:block;width:100%;height:auto}
+.say{position:absolute;left:6%;right:6%;bottom:12.5%;display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:99px;background:#0b1a22f0;color:#eef4f7;font-size:clamp(10px,1vw,13px);line-height:1.3;box-shadow:0 10px 30px -8px #000a;transition:opacity .3s,transform .3s}
+.say.off{opacity:0;transform:translateY(8px)}
+.wave{display:flex;gap:2px;align-items:center;height:14px;flex:none}
+.wave span{width:2.5px;height:40%;border-radius:2px;background:var(--cy);animation:wv .9s ease-in-out infinite}
+.wave span:nth-child(2){animation-delay:.15s}.wave span:nth-child(3){animation-delay:.3s}.wave span:nth-child(4){animation-delay:.45s}
+.fid{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);display:grid;place-items:center;gap:6px;width:46%;aspect-ratio:1;border-radius:22%;background:#1c1c1ee8;color:#eef4f7;font-size:clamp(9px,.9vw,12px);font-weight:600;opacity:0;transition:opacity .3s,transform .3s;text-align:center;padding:10px}
+.fid.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fid svg{width:44%;height:auto;color:#34c759}
+.link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.link path{fill:none;stroke:#22d3ee55;stroke-width:2;stroke-dasharray:4 8}
+.link circle{fill:#22d3ee;filter:drop-shadow(0 0 6px #22d3ee);opacity:0}
+/* the live desktop inside the MacBook: drawn at 1440x900 and scaled */
+.desk{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0;font:15px/1.5 Inter,system-ui,sans-serif;background:linear-gradient(180deg,#061a24 0%,#0c3445 38%,#2b5d6c 62%,#d98d6a 86%,#f4b88c 100%);color:#1c2630}
+.desk .mbr{height:30px;display:flex;align-items:center;gap:20px;padding:0 18px;font-size:14px;color:#e8f0f4;background:#04121a66}
+.desk .mbr .r{margin-left:auto;display:flex;gap:14px;align-items:center}
+.desk .mbr .ring{width:15px;height:15px;border-width:2px}
+.mw{position:absolute;left:70px;top:72px;width:780px;height:720px;border-radius:12px;background:#f7f8fa;box-shadow:0 40px 80px -30px #000c;overflow:hidden}
+.mw .tb{height:44px;background:#e9edf1;border-bottom:1px solid #dde2e8;display:flex;align-items:center;padding:0 14px;gap:8px}
+.mw .tb i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.mw .tb i+i{background:#febc2e}.mw .tb i+i+i{background:#28c840}
+.mw .rb{margin-left:auto;padding:5px 14px;border-radius:8px;background:#fff;border:1px solid #cfd6dd;font-size:13px;font-weight:600;color:#33414e;transition:background .2s}
+.mw .rb.hit{background:#c6eef7}
+.mw .cols{display:grid;grid-template-columns:250px 1fr;height:676px}
+.mw .lst{border-right:1px solid #dde2e8;background:#fff}
+.mw .it{padding:13px 16px;border-bottom:1px solid #eef0f3;font-size:13px;color:#5d6976;transition:background .2s}
+.mw .it b{display:block;color:#1c2630;font-size:14px}
+.mw .it.on{background:#d9f4fa}
+.mw .mm{padding:26px 30px}
+.mw .mm h4{margin:0 0 4px;font:600 21px 'Inter Tight',Inter,sans-serif}
+.mw .mm .f{color:#5d6976;font-size:13px;margin-bottom:16px}
+.mw .rep{margin-top:22px;border:1px solid #cfd6dd;border-radius:10px;padding:14px 16px;background:#fff;min-height:84px;opacity:0;transition:opacity .3s}
+.mw .rep.on{opacity:1}
+.mw .rep .tx::after{content:"";display:inline-block;width:2px;height:1.1em;background:#0e7490;vertical-align:-.2em;margin-left:1px;animation:bl 1s steps(1) infinite}
+.mw .sent{display:none;margin-top:14px;color:#0e7490;font-weight:600}
+.dg{position:absolute;right:70px;top:200px;width:560px;border-radius:26px;background:rgba(13,21,27,.74);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#e4edf2;box-shadow:0 30px 70px -28px #000d;font-size:17px;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+.dg.on{opacity:1;transform:none}
+.dg .cap{font-size:18px}
+.dg .from{display:flex;align-items:center;gap:8px;padding:0 20px 12px;font-size:13.5px;color:#9ccbd7}
+.dg .body{border-color:rgba(255,255,255,.09)}
+.dg .step{opacity:0;transition:opacity .3s}
+.dg .step.on{opacity:.9}
+.dg .step i{color:var(--cy)}
+.dg .ask{display:none;color:#0b1a22}
+.dg .ok2{display:none;color:var(--cy);font-weight:600;margin-top:10px}
+.cur{position:absolute;left:0;top:0;width:26px;height:26px;transition:transform .8s cubic-bezier(.5,.1,.2,1);filter:drop-shadow(0 2px 3px #0008);z-index:5}
+.cur.click{animation:clk .25s}
+.dk2 .sample2{position:absolute;right:16px;bottom:12px;font-size:12px;color:#ffffffa0}
+@keyframes wv{50%{height:100%}}
+@keyframes clk{50%{transform:var(--t) scale(.8)}}
+/* ways to ask */
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.way{border-radius:24px;background:var(--bg2);border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;gap:10px}
+.way .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--accbg);color:var(--acc)}
+.way h3{font-size:22px}
+.way p{color:var(--ink2);font-size:16px}
+.way q{display:block;margin-top:auto;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:15px;quotes:"“" "”"}
+/* phone gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(32px,4vw,52px)}
+.gal figure{margin:0}
+.gal .dev{width:100%;aspect-ratio:auto;border-radius:38px;padding:8px;box-shadow:0 0 0 2px #2a333c,0 40px 70px -40px #0a2a36aa}
+.gal img{display:block;width:100%;height:auto;border-radius:31px}
+.gal figcaption{margin-top:16px}
+.gal figcaption b{display:block;font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.gal figcaption span{font-size:15px;color:var(--ink2)}
+/* the day scene */
+.stage{position:relative;margin-top:clamp(36px,5vw,60px);min-height:clamp(520px,46vw,600px);border-radius:28px;overflow:hidden;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;padding:64px 5% 48px;color:#0b1a22;box-shadow:0 0 0 1px #ffffff14,0 60px 120px -60px #22d3ee88,0 40px 90px -50px #0a2a36aa}
+.sky{position:absolute;inset:0;z-index:-3;transition:opacity .9s}
+.sky.dawn{background:linear-gradient(180deg,#203a4c 0%,#56707c 38%,#d99a7a 76%,#f6c79f 100%)}
+.sky.day{background:linear-gradient(180deg,#6fc0da 0%,#bfe6f0 58%,#eef8fa 100%)}
+.sky.dusk{background:linear-gradient(180deg,#061a24 0%,#0c3445 38%,#2b5d6c 62%,#d98d6a 86%,#f4b88c 100%)}
+.sky.night{background:linear-gradient(180deg,#02060a 0%,#06141d 55%,#0b2733 100%)}
+.sky:not(.on){opacity:0}
+.orb{position:absolute;z-index:-2;left:0;top:0;width:90px;height:90px;border-radius:50%;transition:transform 1.4s cubic-bezier(.4,.1,.2,1),background .9s,box-shadow .9s}
+.hills{position:absolute;left:0;right:0;bottom:0;height:34%;z-index:-1;width:100%}
+.hills path{transition:fill .9s}
+.mb{position:absolute;inset:0 0 auto 0;height:30px;display:flex;align-items:center;gap:20px;padding:0 16px;font-size:13px;color:#e8f0f4;background:#04121a55;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .9s,color .9s}
+.stage.light .mb{color:#0b1a22;background:#ffffff66}
+.mb .r{margin-left:auto;display:flex;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
+.mb .ring{width:14px;height:14px;border-width:2px}
+.win{position:absolute;z-index:-1;left:5%;top:66px;bottom:52px;width:46%;border-radius:14px;background:#f7f8fa;box-shadow:0 40px 80px -30px #000b;overflow:hidden;padding:52px 26px 20px;color:#5d6976;font-size:15px;line-height:1.6;transition:opacity .4s}
+.win.dk{background:#11181f;color:#8796a3}
+.win::before{content:"";position:absolute;left:0;right:0;top:0;height:36px;background:#e9edf1;border-bottom:1px solid #dde2e8}
+.win.dk::before{background:#1a222a;border-color:#26303a}
+.win::after{content:"";position:absolute;left:14px;top:12px;width:11px;height:11px;border-radius:50%;background:#ff5f57;box-shadow:18px 0 #febc2e,36px 0 #28c840}
+.win b{display:block;color:#1c2630;font:600 19px 'Inter Tight',sans-serif;margin-bottom:8px}
+.win.dk b{color:#d6dee5}
+.win mark{background:#22d3ee55;color:inherit;border-radius:3px}
+.win .ln{height:9px;border-radius:9px;background:currentColor;opacity:.2;margin:14px 0}
+.dim{position:absolute;inset:0;z-index:-1;backdrop-filter:blur(10px) brightness(.5);-webkit-backdrop-filter:blur(10px) brightness(.5);opacity:0;transition:opacity .6s}
+.stage.study .dim{opacity:1}
+.glass{position:relative;width:min(100%,560px);border-radius:26px;background:rgba(247,250,252,.76);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 70px -28px #001018bb,inset 0 1px 0 #fff;font-size:16px;line-height:1.5}
+.stage.dark .glass{background:rgba(13,21,27,.72);border-color:rgba(255,255,255,.14);color:#e4edf2;box-shadow:0 30px 70px -28px #000d,inset 0 1px 0 #ffffff22}
+.stage.study .glass{width:min(100%,640px);margin-inline:auto;font-size:17.5px}
+.cap{display:flex;align-items:center;gap:14px;padding:16px 20px;font-size:18px}
+.cap .q{flex:1;min-height:1.5em}
+.cap .q.ph{opacity:.5}
+.cap .q.typing::after{content:"";display:inline-block;width:2px;height:1.05em;background:#0e7490;vertical-align:-.16em;margin-left:2px;animation:bl 1s steps(1) infinite}
+.stage.dark .cap .q.typing::after{background:var(--cy)}
+.cap .mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(10,30,40,.07);flex:none}
+.stage.dark .cap .mic{background:#ffffff14}
+.ring.spin{border-right-color:transparent;animation:sp 1.1s linear infinite}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 20px 12px}
+.chip{font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(10,30,40,.08);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.stage.dark .chip{background:rgba(255,255,255,.1)}
+.body{border-top:1px solid rgba(10,30,40,.1);padding:14px 22px 18px}
+.stage.dark .body{border-color:rgba(255,255,255,.09)}
+.body.in{animation:rise .45s cubic-bezier(.2,.7,.2,1)}
+.body ul{margin:0 0 12px;padding-left:20px}
+.body li{margin:3px 0}
+.sec{font-size:13px;font-weight:600;opacity:.6;margin:2px 0 4px}
+.row{display:flex;gap:12px;align-items:baseline;margin:5px 0}
+.row .t{width:3.2em;flex:none;font-weight:600;opacity:.7;font-variant-numeric:tabular-nums}
+.row .t.now{color:#0e7490;opacity:1}
+.row .w{margin-left:auto;font-size:13.5px;opacity:.6;white-space:nowrap}
+.row .w.late{color:#a3461a;opacity:1}
+.tick{width:15px;height:15px;flex:none;border-radius:50%;border:2px solid #0e7490;align-self:center}
+.step{display:flex;gap:10px;opacity:.8;margin:3px 0}
+.step i{font-style:normal;color:#0e7490;font-weight:700}
+.stage.dark .step i{color:var(--cy)}
+.ask{margin-top:12px;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #22d3ee99;box-shadow:0 0 0 4px #22d3ee22}
+.ask b{display:block;font-size:17px}
+.ask .to{font-size:14px;opacity:.7;margin:2px 0 12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.b{padding:6px 16px;border-radius:99px;font-weight:600;font-size:14.5px;border:1px solid rgba(10,30,40,.18);white-space:nowrap}
+.b.go{background:var(--cy);color:#042a33;border-color:transparent}
+.b.k{background:#0b1a22;color:#fff;border-color:transparent}
+.b.press{animation:press .5s}
+.note{font-size:13.5px;opacity:.7;margin-top:12px}
+.done{color:#0e7490;font-weight:600}
+.quiz{font:600 26px/1.2 'Inter Tight',sans-serif;letter-spacing:-.01em;margin:2px 0 10px}
+.ok{color:var(--cy);font-weight:600}
+.hints{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;opacity:.65;margin-top:12px}
+/* day tabs */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.days button{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px 16px 16px;min-height:44px;overflow:hidden;transition:border-color .2s,background .2s}
+.days button:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.days button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.days time{display:block;font:600 22px 'Inter Tight',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.days b{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.days small{display:block;font-size:14px;color:var(--ink2);line-height:1.4}
+.days .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--acc)}
+.days button[aria-pressed=true] .bar.run{animation:fill var(--dur,7s) linear forwards}
+.paused .days .bar.run{animation-play-state:paused}
+.sample{margin-top:10px;font-size:13.5px;color:var(--ink3)}
+/* promises */
+.calm{background:#061a24;color:#eef4f7;position:relative;overflow:hidden;isolation:isolate}
+.calm::after{content:"";position:absolute;z-index:-1;right:-200px;top:-240px;width:640px;height:640px;border-radius:50%;border:30px solid var(--cy);opacity:.1;box-shadow:0 0 140px var(--cy)}
+.calm .lede{color:#a9c0ca}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,56px)}
+.three div{padding-top:22px;border-top:1px solid #22d3ee66}
+.three h3{font-size:24px;margin-bottom:8px}
+.three p{color:#a9c0ca;font-size:16px}
+.three kbd{color:#eef4f7}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(36px,5vw,56px)}
+.words span{font-size:14.5px;padding:6px 14px;border-radius:99px;border:1px solid #ffffff2a;color:#d7e6ec}
+.words .lbl{border:0;padding-left:0;color:#a9c0ca}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px);margin-top:clamp(32px,4vw,52px)}
+.how figure{margin:0}
+.pic{height:150px;border-radius:20px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;margin-bottom:18px;padding:16px}
+.keys{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink3)}
+.key{display:grid;place-items:center;min-width:64px;height:58px;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-bottom-width:4px;font:600 20px 'Inter Tight',sans-serif;color:var(--ink)}
+.key.wide{min-width:150px;font-size:16px}
+.mini{width:min(100%,300px);border-radius:99px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:15px;box-shadow:0 12px 30px -16px #0a2a3655}
+.mini .ring{width:18px;height:18px;border-width:2.5px}
+.pastes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pastes span{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.pastes span:first-child{background:var(--cy);border-color:transparent;color:#042a33}
+.how figcaption h3{margin-bottom:6px}
+.how figcaption p{font-size:16px;color:var(--ink2)}
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+.flist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}
+.flist div{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 14px}
+.flist svg{grid-row:span 2;color:var(--acc);margin-top:2px}
+.flist b{font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.flist p{font-size:15.5px;color:var(--ink2)}
+/* privacy */
+.priv{background:var(--bg2)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.col{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.col h3{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.col ul{margin:0;padding-left:20px;color:var(--ink2);font-size:16px}
+.col li{margin:6px 0}
+.col li::marker{color:var(--acc)}
+/* iphone */
+.phone{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.pts{display:grid;gap:18px;margin-top:28px}
+.pts p{font-size:16px;color:var(--ink2)}
+.pts strong{color:var(--ink)}
+.dev{justify-self:center;width:min(100%,320px);aspect-ratio:9/19;border-radius:52px;padding:12px;background:#0b0f13;box-shadow:0 0 0 2px #2a333c,0 50px 100px -40px #0a2a36aa}
+.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,#061a24 0%,#0c3445 45%,#2b5d6c 70%,#d98d6a 100%);color:#eef4f7;padding:56px 14px 18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.45}
+.scr .isl{position:absolute;left:50%;top:12px;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#000}
+.scr .clk{text-align:center;font:600 54px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;margin:6px 0 2px}
+.scr .dt{text-align:center;font-size:14px;opacity:.8;margin-bottom:12px}
+.ntf{border-radius:20px;background:rgba(240,246,249,.78);color:#0b1a22;padding:12px 14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ntf .hd{display:flex;align-items:center;gap:8px;font-size:12.5px;opacity:.7;margin-bottom:4px}
+.ntf .hd .ring{width:14px;height:14px;border-width:2px}
+.ntf .hd span:last-child{margin-left:auto}
+.ntf b{display:block;font-size:14.5px}
+.ntf .btns{margin-top:10px}
+.ntf .b{font-size:13px;padding:5px 12px}
+.ntf.soft{background:rgba(240,246,249,.5)}
+/* improves */
+.imp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.sug{border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -50px #0a2a3699;overflow:hidden}
+.sug .hd{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line);font-weight:600}
+.sug .hd small{margin-left:auto;font-weight:500;color:var(--ink3);font-size:14px}
+.sug .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sug .it:last-child{border-bottom:0}
+.sug .it b{font-size:16px}
+.sug .it p{grid-column:1;font-size:14.5px;color:var(--ink2)}
+.sug .act{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.sug .act button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;font-size:14px;font-weight:600;color:var(--ink)}
+.sug .act button.ap{background:var(--ink);color:var(--bg);border-color:transparent}
+.sug .it.done .act{display:none}
+.sug .it .st{display:none;grid-row:1/3;grid-column:2;font-size:14px;font-weight:600;color:var(--acc);white-space:nowrap}
+.sug .it.done .st{display:block}
+.sug .it.skip{opacity:.5}
+/* waitlist */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.soon{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 14px 6px 10px;border-radius:99px;background:var(--accbg);color:var(--acc);margin-bottom:18px}
+.soon .ring{width:14px;height:14px;border-width:2px}
+.form{border-radius:24px;background:var(--card);border:1px solid var(--line);padding:clamp(22px,3vw,32px);box-shadow:0 40px 80px -50px #22d3ee88}
+.form label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.form input[type=email]{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.form input[type=email]:focus{outline:2px solid var(--acc);outline-offset:1px}
+.form fieldset{border:0;padding:0;margin:20px 0 0}
+.form legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.form legend small{font-weight:400;color:var(--ink3)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{margin:0;font-weight:500;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);cursor:pointer;user-select:none}
+.picks input{position:absolute;opacity:0;pointer-events:none}
+.picks input:checked+span{color:var(--acc)}
+.picks label:has(input:checked){border-color:var(--acc);background:var(--accbg)}
+.picks label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.form .btn{width:100%;justify-content:center;margin-top:22px}
+.form .btn[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:14px;font-size:15px;color:var(--ink2);min-height:1.5em}
+.msg.err{color:light-dark(#b42318,#ff8a80)}
+.thanks{text-align:center;padding:20px 0}
+.thanks .ring{width:48px;height:48px;border-width:5px;margin-bottom:16px}
+.thanks h3{font-size:24px;margin-bottom:6px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:600 18px 'Inter Tight',sans-serif;letter-spacing:-.01em;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px Inter,sans-serif;color:var(--ink3);transition:transform .2s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--ink2);max-width:62ch}
+/* end */
+.end{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:#eef4f7;background:linear-gradient(180deg,#02060a 0%,#06141d 50%,#0c3445 80%,#2b5d6c 100%)}
+.end .ring{width:64px;height:64px;border-width:6px;margin-bottom:28px;animation:breathe 3.2s ease-in-out infinite}
+.end .lede{color:#a9c0ca;margin:16px auto 0}
+.end .cta{justify-content:center}
+.end .btn.pri{background:#eef4f7;color:#061a24}
+.end .btn.ghost{color:#eef4f7;border-color:#ffffff33}
+.end .btn.ghost:hover{background:#ffffff12}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--ink3)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .logo{font-size:16px;margin-right:auto}
+footer .logo .ring{width:16px;height:16px;border-width:2px}
+@keyframes bl{50%{opacity:0}}
+@keyframes sp{to{transform:rotate(1turn)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fill{to{width:100%}}
+@keyframes press{50%{transform:scale(.92);box-shadow:0 0 0 6px #22d3ee55}}
+@keyframes breathe{50%{box-shadow:0 0 34px #22d3eecc,inset 0 0 12px #22d3ee88;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:1000px){.flist{grid-template-columns:minmax(0,1fr)}.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.gal figure{flex:0 0 min(62vw,260px);scroll-snap-align:start}.ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.htop,.feat,.phone,.faq,.cols,.imp,.wl{grid-template-columns:minmax(0,1fr)}.three,.how{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(2,minmax(0,1fr))}.nav nav{display:none}.nav .btn{margin-left:auto}.win{width:60%;opacity:.5}.stage{justify-content:center}.stage.study .win{opacity:.35}}
+@media(max-width:700px){.mac{margin-right:0}.hph .tag{display:none}.hph{position:relative;right:auto;bottom:auto;width:min(48vw,220px);margin:-16vw 2% 0 auto}}
+@media(max-width:600px){.stage{border-radius:20px;padding:52px 12px 28px;min-height:0}.glass{font-size:15px}.cap{font-size:16px;padding:14px 16px}.chips{padding:0 16px 10px}.body{padding:12px 16px 16px}.quiz{font-size:22px}.orb{width:64px;height:64px}.win{left:4%;width:80%}.days time{font-size:19px}.days small{display:none}.key{min-width:54px;height:50px}.key.wide{min-width:110px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+<a class="logo" href="#top"><span class="ring"></span>Jarvis</a>
+<nav aria-label="Sections"><a href="#ways">Ways to ask</a><a href="#iphone">iPhone</a><a href="#safety">Safety</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+<a class="btn pri" href="#waitlist">Join the waitlist</a>
+</header>
+
+<section class="band hf" id="top">
+<div class="in">
+<div class="htop">
+<div>
+<h1>Your Mac does the work. You don't touch it.</h1>
+</div>
+<div>
+<p class="lede">Tell Jarvis from your iPhone, out loud, or in a quick text. It opens apps, clicks, types and finishes the job on your Mac, and only taps you when something needs your OK.</p>
+<div class="cta">
+<a class="btn pri" href="#waitlist">Join the waitlist</a>
+<a class="btn ghost" href="#ways">See how you ask</a>
+</div>
+<p class="where"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4" r="2"/><path d="M9 21l3-6 3 2v4M7 12l3-4 4 1 3 3M3 21h18"/></svg><span>You're <b id="loc">on the treadmill</b>. Your Mac keeps working.</span></p>
+</div>
+</div>
+
+<div class="rig" id="rig" role="img" aria-label="A MacBook replying to an email by itself while a real screenshot of the Jarvis iPhone app sends the request and approves sending with Face ID">
+<svg class="link" id="link" aria-hidden="true"><path id="lp"/><circle id="lc" r="6"/></svg>
+<div class="mac">
+<span class="tag"><i></i>Your Mac, across the room</span>
+<div class="lid"><div class="scrn" id="scrn">
+<div class="desk" id="desk">
+<div class="mbr"><b>Mail</b><span>File</span><span>Edit</span><span>View</span><span>Message</span><span class="r"><span class="ring"></span><span>Thu 7:12 am</span></span></div>
+<div class="mw">
+<div class="tb"><i></i><i></i><i></i><span class="rb" id="rb">Reply</span></div>
+<div class="cols">
+<div class="lst"><div class="it" id="sam"><b>Sam Lee</b>Review on Thursday?</div><div class="it"><b>Maple Lettings</b>Plumber confirmed for Saturday</div><div class="it"><b>Design Weekly</b>Issue 214</div><div class="it"><b>Priya</b>Lunch tomorrow?</div><div class="it"><b>City Gym</b>Your class is booked</div></div>
+<div class="mm"><h4>Review on Thursday?</h4><div class="f">Sam Lee · to Alex · 6:58 am</div><p>Hi Alex, can we move the review to Thursday? I need your call by tonight so I can book the room.</p><p style="margin-top:12px">Thanks, Sam</p>
+<div class="rep" id="rep"><span class="tx" id="tx"></span></div><div class="sent" id="sent">✓ Sent to Sam Lee</div></div>
+</div>
+</div>
+<div class="dg" id="dg">
+<div class="cap"><span class="ring spin" id="dring"></span><span class="q">Tell Sam Thursday at 3 works and send it.</span></div>
+<div class="from"><svg width="12" height="16" viewBox="0 0 12 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1" width="10" height="14" rx="2.5"/></svg>Asked from iPhone</div>
+<div class="body">
+<div class="step" id="s1"><i>✓</i>Opened Sam Lee's email</div>
+<div class="step" id="s2"><i>✓</i>Clicked Reply</div>
+<div class="step" id="s3"><i>✓</i>Wrote: “Thursday works for me. See you at 3 pm.”</div>
+<div class="ask" id="dask"><b>Send this email?</b><div class="to">To Sam Lee · waiting for you on your iPhone</div><div class="btns"><span class="b go">Allow</span><span class="b">Deny</span></div></div>
+<div class="ok2" id="ok2">Allowed with Face ID on your iPhone. Sent.</div>
+</div>
+</div>
+<svg class="cur" id="cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-6.5 1.5L9.5 19z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+</div></div>
+<div class="base"></div>
+</div>
+<div class="hph" id="ph">
+<span class="tag"><i></i><span>You, <span id="loc2">on the treadmill</span></span></span>
+<div class="dev"><div class="shot">
+<img src="phone/chat.jpg" alt="Jarvis iPhone app: a chat asking the Mac to reply to Sam, with Jarvis's steps and a Send email approval card" width="506" height="1100">
+<div class="say" id="say"><span class="wave"><span></span><span></span><span></span><span></span></span><span id="sayt"></span></div>
+<div class="fid" id="fid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1.5M15 9v1.5M12 9v4l-1 .5M9.5 16c1.5 1 3.5 1 5 0"/></svg>Face ID</div>
+</div></div>
+</div>
+</div>
+<p class="sample" style="color:#8fa9b4;margin:0;padding-bottom:20px">Phone screen: the real Jarvis iPhone app with sample data. Names and messages are samples.</p>
+</div>
+</section>
+
+<section class="band" id="ways">
+<div class="in">
+<h2>Three ways to tell it. None need your hands on the laptop.</h2>
+<div class="ways">
+<div class="way"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><h3>From your iPhone</h3><p>Type or speak in the Jarvis app, or say "Hey Siri, ask Jarvis". Watch your Mac's screen live and approve with Face ID.</p><q>Download the Q4 report and file it in Finance.</q></div>
+<div class="way"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><h3>Out loud, across the room</h3><p>Turn on the "Hey Jarvis" wake word. Jarvis answers in a calm voice and gets on with it.</p><q>Hey Jarvis, what's on my calendar today?</q></div>
+<div class="way"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><h3>A quick text</h3><p>At the desk, press <kbd>⌥Space</kbd> and type. Start with <kbd>&amp;</kbd> to send it to the background and walk away.</p><q>&amp; tidy my Downloads folder</q></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="desk" style="padding-top:0">
+<div class="in">
+<h2>Back at your desk, it's one key away</h2>
+<p class="lede" style="margin-top:16px">Press <kbd>⌥Space</kbd> over any app. Here's one day with Jarvis, from the morning brief to a late study session.</p>
+<div class="stage" id="stage" role="img" aria-label="Animated product view: Jarvis's glass bar over a Mac desktop through one day">
+<div class="sky dawn"></div><div class="sky day"></div><div class="sky dusk"></div><div class="sky night"></div>
+<div class="orb" id="orb"></div>
+<svg class="hills" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true"><path id="h1" d="M0 140 C200 80 380 110 560 92 S900 50 1200 100 V240 H0Z"/><path id="h2" d="M0 196 C260 146 520 176 760 156 S1050 136 1200 166 V240 H0Z"/></svg>
+<div class="mb"><b id="app">Finder</b><span>File</span><span>Edit</span><span>View</span><span class="r"><span class="ring"></span><span id="clock">Thu 7:58 am</span></span></div>
+<div class="win" id="win"></div>
+<div class="dim"></div>
+<div class="glass" id="glass"></div>
+</div>
+
+<div class="days" id="days" role="group" aria-label="Moments in a day"></div>
+<p class="sample">Names, messages and events shown are samples.</p>
+</div>
+</section>
+
+<section class="band calm" id="safety">
+<div class="in">
+<h2>Hands-free, never out of your control</h2>
+<p class="lede" style="margin-top:16px">Jarvis works on its own, so it is built to be careful first and clever second. Wherever you are, the serious steps come to you.</p>
+<div class="three">
+<div><h3>It asks first</h3><p>Before anything that sends, posts, pays or deletes, Jarvis shows you what it wrote and waits for <b>Allow</b>. It never sends or buys unless you asked for exactly that.</p></div>
+<div><h3>One key stops it</h3><p><kbd>⌥Esc</kbd> stops any task instantly, from anywhere. Long tasks pause after 30 steps until you say continue.</p></div>
+<div><h3>You can undo it</h3><p>History records every click, paste and change. Memory, rules, reminders and events can be undone in one click.</p></div>
+</div>
+<div class="words"><span class="lbl">Always asks before:</span><span>send</span><span>post</span><span>pay</span><span>buy</span><span>delete</span><span>publish</span><span>share</span><span>invite</span><span>sign</span><span>submit</span><span>approve</span><span>uninstall</span><span>and more</span></div>
+</div>
+</section>
+
+<section class="band" id="features">
+<div class="in feat">
+<div>
+<h2>Small helps that add up over a day</h2>
+<p class="lede" style="margin-top:16px">Built natively for the Mac in Swift. It uses about 50 MB of memory and stays out of the way until you call it.</p>
+</div>
+<div class="flist" id="flist"></div>
+</div>
+</section>
+
+<section class="band" id="improves" style="padding-top:0">
+<div class="in imp">
+<div>
+<h2>It gets better for you, only when you allow it</h2>
+<p class="lede" style="margin-top:16px">Jarvis notices what works for you: the answers you like, the ones you shorten, the steps you deny. Once a week it suggests small changes, each with the reason.</p>
+<div class="pts">
+<p><strong>Nothing changes until you press Apply.</strong> Every suggestion can be skipped, and anything applied can be undone in History.</p>
+<p><strong>It can even improve its own code.</strong> Describe a change and Jarvis builds it, checks it works, and shows you what changed. You choose Install or Discard, and Undo is always there.</p>
+<p><strong>What it learns from stays on your Mac.</strong></p>
+</div>
+</div>
+<div class="sug" aria-label="Example of Jarvis's weekly suggestions">
+<div class="hd"><span class="ring" style="width:18px;height:18px;border-width:2.5px"></span>Suggestions this week<small>Sample</small></div>
+<div class="it"><b>Keep answers short</b><p>You pressed Shorter 14 times this week.</p><div class="act"><button type="button" class="ap">Apply</button><button type="button">Skip</button></div><span class="st">Applied · undo in History</span></div>
+<div class="it"><b>New command: /standup</b><p>You asked for the same standup summary on 4 mornings.</p><div class="act"><button type="button" class="ap">Apply</button><button type="button">Skip</button></div><span class="st">Applied · undo in History</span></div>
+<div class="it"><b>Write casually in Slack</b><p>You rewrote 6 Slack replies to sound less formal.</p><div class="act"><button type="button" class="ap">Apply</button><button type="button">Skip</button></div><span class="st">Applied · undo in History</span></div>
+</div>
+</div>
+</section>
+
+<section class="band priv" id="privacy">
+<div class="in">
+<h2>Your Mac keeps your life. The AI only sees your question.</h2>
+<p class="lede" style="margin-top:16px">Use Claude, another model you trust, or one running locally on your Mac. Here is exactly what goes where.</p>
+<div class="cols">
+<div class="col"><h3><span class="ring"></span>Stays on your Mac</h3><ul><li>Memory, rules and your history of past chats</li><li>Usage, routines and every setting</li><li>Your keys, in the Mac's Keychain</li><li>Everything from blocked apps: 1Password, Passwords, banking tabs and any you add</li></ul></div>
+<div class="col"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--acc)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Sent to the model you choose</h3><ul><li>Your question and the text you selected</li><li>Your clipboard or a screenshot, only when you ask for one</li><li>The memory and rules you chose to keep</li><li>No automatic screenshots or recordings, ever</li></ul></div>
+</div>
+<p class="small" style="margin-top:16px">Pick a local model and your questions never leave your Mac. Say "forget that" or open Memory to read, edit or delete anything. Clear history erases past chats in one click.</p>
+</div>
+</section>
+
+<section class="band" id="iphone">
+<div class="in">
+<h2>The whole Mac, in your pocket</h2>
+<p class="lede" style="margin-top:16px">The Jarvis iPhone app talks to your own Mac over your Wi-Fi, encrypted and signed. Away from home, it works over Tailscale.</p>
+<div class="gal">
+<figure><div class="dev"><img src="phone/chat.jpg" alt="Chat tab: steps Jarvis took in Mail and a Send email approval" width="506" height="1100" loading="lazy"></div><figcaption><b>Ask, then approve</b><span>Every step shows as it happens. Serious ones wait for Face ID.</span></figcaption></figure>
+<figure><div class="dev"><img src="phone/mac.jpg" alt="Mac tab: a live picture of the Mac's screen and what Jarvis is running" width="506" height="1100" loading="lazy"></div><figcaption><b>Watch your Mac live</b><span>See its screen and everything running. Stop anything with one tap.</span></figcaption></figure>
+<figure><div class="dev"><img src="phone/today.jpg" alt="Today tab: morning brief with calendar, to-dos and mail" width="506" height="1100" loading="lazy"></div><figcaption><b>Your day, at a glance</b><span>Calendar, to-dos and the mail that matters, before you ask.</span></figcaption></figure>
+<figure><div class="dev"><img src="phone/routines.jpg" alt="Routines tab: scheduled routines and recent results" width="506" height="1100" loading="lazy"></div><figcaption><b>Routines run themselves</b><span>A morning brief, a tidy Downloads folder, a Friday plan.</span></figcaption></figure>
+</div>
+<p class="sample">Screens from the Jarvis iPhone app, filled with sample data.</p>
+</div>
+</section>
+
+<section class="band priv" id="waitlist">
+<div class="in wl">
+<div>
+<span class="soon"><span class="ring"></span>Coming soon</span>
+<h2>Be among the first to try it</h2>
+<p class="lede" style="margin-top:16px">Jarvis is in a small private beta. Leave your email and we'll write once, when your invite is ready. No newsletter, no sharing your address.</p>
+</div>
+<form class="form" id="wform" novalidate>
+<div id="wbody">
+<label for="wemail">Email</label>
+<input type="email" id="wemail" name="email" autocomplete="email" placeholder="you@example.com" required>
+<fieldset><legend>What would you use it for? <small>Optional</small></legend>
+<div class="picks" id="picks"></div>
+</fieldset>
+<button class="btn pri" type="submit" id="wsend">Join the waitlist</button>
+<p class="msg" id="wmsg" role="status" aria-live="polite"></p>
+</div>
+</form>
+</div>
+</section>
+
+<section class="band" id="faq">
+<div class="in faq">
+<div><h2>Questions people ask first</h2><p class="lede" style="margin-top:16px">Short answers to what careful people ask before letting an assistant near their Mac.</p></div>
+<div>
+<details open><summary>Can Jarvis do something I didn't want?</summary><p>It reads windows, clicks and types on its own, and each step shows as a line you can follow. Anything serious (send, post, pay, delete and the like, even pressing Return in a message) waits for your Allow. <kbd>⌥Esc</kbd> stops everything at once.</p></details>
+<details><summary>Does it watch my screen?</summary><p>No. It takes a screenshot only when you ask about your screen, or during a task you started. It never reads, screenshots or acts in blocked apps such as password managers and banking tabs.</p></details>
+<details><summary>Is it always listening?</summary><p>Only if you turn on the "Hey Jarvis" wake word. Speech is recognised on your Mac, and listening pauses while Jarvis speaks or while you dictate.</p></details>
+<details><summary>Which AI does it use?</summary><p>Claude by default. You can switch to another model you trust, or run one locally on your Mac so nothing leaves it.</p></details>
+<details><summary>When can I get it?</summary><p>Jarvis is in a small private beta now. Join the waitlist and we'll email you once, when your invite is ready.</p></details>
+<details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 14 Sonoma or later. It needs an internet connection unless you use a local model.</p></details>
+<details><summary>Which permissions does it ask for?</summary><p>Accessibility, to read selected text, paste and act in apps. Screen Recording only if you want screen questions. Microphone, Reminders and Calendar only for the features that use them. Each one is explained before it's asked.</p></details>
+</div>
+</div>
+</section>
+
+<section class="band end">
+<div class="in">
+<span class="ring"></span>
+<h2>Step away from the laptop. Your Mac has it.</h2>
+<p class="lede">Coming soon. And if it ever feels like too much, <kbd>⌥Esc</kbd> is always there.</p>
+<div class="cta"><a class="btn pri" href="#waitlist">Join the waitlist</a><a class="btn ghost" href="#safety">How it keeps you safe</a></div>
+</div>
+</section>
+
+<footer>
+<div class="in">
+<a class="logo" href="#top"><span class="ring"></span>Jarvis</a>
+<a href="#privacy">Privacy</a><a href="#waitlist">Waitlist</a><a href="#faq">FAQ</a><a href="index.html">Docs</a>
+<span>Made for the Mac.</span>
+</div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),glass=$('glass'),win=$('win'),orb=$('orb'),daysEl=$('days');
+const scenes=[
+{key:'dawn',time:'7:58',lbl:'Morning brief',sub:'Your day, before you ask',app:'Finder',clock:'Thu 7:58 am',light:true,dark:false,orb:[.16,.62],sun:'#ffe2c4',hills:['#6b6f7c','#3b4656'],
+ win:'',q:'',ph:'Ask anything, or type /',
+ body:`<div class="sec">Today</div><div class="row"><span class="t now">8:10</span>Team standup<span class="w">in 12 min</span></div><div class="row"><span class="t">13:00</span>Lunch with Priya</div><div class="row"><span class="t">16:30</span>Dentist</div><div class="sec" style="margin-top:12px">To-dos</div><div class="row"><span class="tick"></span>Send March invoice<span class="w late">late</span></div><div class="row"><span class="tick"></span>Renew the domain<span class="w">today</span></div><div class="hints"><span><kbd>⌥Space</kbd> close</span><span><kbd>/</kbd> commands</span><span><kbd>⌥M</kbd> speak</span></div>`},
+{key:'day',time:'11:20',lbl:'Summarize',sub:'Help inside any app',app:'Chrome',clock:'Thu 11:20 am',light:true,dark:false,orb:[.78,.08],sun:'#fff7e0',hills:['#7fb5c4','#5a95a6'],
+ win:`<b>The four-day week, a year on</b><p><mark>Most of the 61 firms in the trial kept the shorter week after it ended. Output held steady and sick days fell, while pay stayed the same…</mark></p><div class="ln" style="width:92%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:60%"></div>`,
+ q:'/summarize',chips:['Chrome','Selected: 1,240 words'],
+ body:`<ul><li>Most of the 61 firms kept the four-day week.</li><li>Output held steady; sick days fell.</li><li>Same pay, about 20% fewer hours.</li></ul><div class="btns"><span class="b k">Paste into Notes</span><span class="b">Copy</span><span class="b">Shorter</span></div>`},
+{key:'dusk',time:'18:42',lbl:'Asks before sending',sub:'You approve the serious steps',app:'Mail',clock:'Thu 6:42 pm',light:false,dark:true,orb:[.6,.58],sun:'#ffb98a',hills:['#1d4452','#0d2a36'],
+ win:`<b>Sam Lee</b><p>Can we move the review to Thursday? I need your call by tonight.</p><div class="ln" style="width:90%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:84%"></div>`,
+ q:'Reply to Sam: Thursday works, 3 pm. Send it.',chips:['Mail','“Can we move the review…”'],work:true,
+ body:`<div class="step"><i>✓</i>Opened a reply to Sam Lee</div><div class="step"><i>✓</i>Wrote: “Thursday works. 3 pm?”</div><div class="ask" id="ask"><b>Send this email?</b><div class="to">To Sam Lee · Re: Review</div><div class="btns"><span class="b go" id="allow">Allow</span><span class="b">Deny</span></div></div><p class="note">Nothing is sent without you. <kbd>⌥Esc</kbd> stops everything.</p>`,
+ after:`<div class="step"><i>✓</i>Opened a reply to Sam Lee</div><div class="step"><i>✓</i>Wrote: “Thursday works. 3 pm?”</div><div class="step"><i>✓</i><span class="done">You allowed it. Sent to Sam Lee.</span></div><p class="note">Logged in History.</p>`},
+{key:'night',time:'21:15',lbl:'Study mode',sub:'One thing in focus',app:'Jarvis',clock:'Thu 9:15 pm',light:false,dark:true,study:true,orb:[.82,.1],sun:'#e8f3f7',hills:['#0b2733','#061820'],
+ win:`<b>Notes</b><div class="ln" style="width:80%"></div><div class="ln" style="width:65%"></div><div class="ln" style="width:90%"></div>`,dk:true,
+ q:'',ph:'Your answer…',chips:['Study mode','Vocab words'],
+ body:`<p class="quiz">“Laconic”: use it in a sentence.</p><p style="opacity:.85">You: “Her laconic reply said more than a speech.”</p><p style="margin-top:8px"><span class="ok">Correct.</span> 7 of 8 tonight. Next word?</p>`}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR=8000;
+daysEl.innerHTML=scenes.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}"><time>${s.time}</time><b>${s.lbl}</b><small>${s.sub}</small><span class="bar"></span></button>`).join('');
+const btns=[...daysEl.children];
+let cur=-1,timers=[],auto=!reduce,paused=false,pending=false;
+const clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function placeOrb(s){const W=stage.clientWidth,H=stage.clientHeight;orb.style.transform=`translate(${s.orb[0]*W}px,${s.orb[1]*H}px)`;orb.style.background=s.sun;orb.style.boxShadow=`0 0 80px 20px ${s.sun}88`}
+function show(i,user){
+ clear();cur=i;const s=scenes[i];
+ if(user)auto=false;
+ stage.querySelectorAll('.sky').forEach(el=>el.classList.toggle('on',el.classList.contains(s.key)));
+ stage.classList.toggle('light',s.light);stage.classList.toggle('dark',s.dark);stage.classList.toggle('study',!!s.study);
+ placeOrb(s);$('h1').style.fill=s.hills[0];$('h2').style.fill=s.hills[1];
+ $('app').textContent=s.app;$('clock').textContent=s.clock;
+ win.className='win'+(s.dk?' dk':'');win.innerHTML=s.win;win.style.display=s.win?'':'none';
+ const chips=s.chips?`<div class="chips">${s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:'';
+ glass.innerHTML=`<div class="cap"><span class="ring" id="gring"></span><span class="q" id="q"></span><span class="mic" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="1" width="6" height="9" rx="3"/><path d="M1.5 8a5.5 5.5 0 0 0 11 0M7 13.5V15"/></svg></span></div>${chips}<div class="body" id="body"></div>`;
+ const q=$('q'),body=$('body'),ring=$('gring');
+ btns.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);const bar=b.querySelector('.bar');bar.classList.remove('run');bar.style.width=''});
+ const fin=()=>{body.innerHTML=s.body;body.classList.add('in');if(s.after&&!reduce){later(()=>{const a=$('allow');a&&a.classList.add('press')},2600);later(()=>{body.classList.remove('in');void body.offsetWidth;body.innerHTML=s.after;body.classList.add('in');ring.classList.remove('spin')},3200)}};
+ if(!s.q){q.textContent=s.ph;q.className='q ph';fin()}
+ else if(reduce){q.textContent=s.q;q.className='q';fin()}
+ else{q.className='q typing';let k=0;const step=()=>{q.textContent=s.q.slice(0,++k);if(k<s.q.length)later(step,38);else{q.className='q';if(s.work){ring.classList.add('spin');later(fin,900)}else later(fin,350)}};later(step,300)}
+ if(auto){const bar=btns[i].querySelector('.bar');const d=DUR+(s.after?2600:0);bar.style.setProperty('--dur',d+'ms');void bar.offsetWidth;bar.classList.add('run');later(()=>{if(paused)pending=true;else show((i+1)%scenes.length)},d)}
+ else btns[i].querySelector('.bar').style.width='100%';
+}
+daysEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+daysEl.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const n=(cur+(e.key==='ArrowRight'?1:scenes.length-1))%scenes.length;show(n,true);btns[n].focus();e.preventDefault()});
+const ro=new ResizeObserver(()=>{if(cur>=0)placeOrb(scenes[cur])});ro.observe(stage);
+stage.addEventListener('mouseenter',()=>{paused=true;stage.parentElement.classList.add('paused')});
+stage.addEventListener('mouseleave',()=>{paused=false;stage.parentElement.classList.remove('paused');if(pending&&auto){pending=false;show((cur+1)%scenes.length)}});
+show(0);
+
+/* hands-free hero: the Mac does it, the phone asks and approves */
+const desk=$('desk'),scrn=$('scrn'),rig=$('rig'),mc=$('cur'),lp=$('lp'),lc=$('lc'),ph=$('ph');
+const fit=()=>{const k=scrn.clientWidth/1440;desk.style.transform=`scale(${k})`;
+ const r=rig.getBoundingClientRect(),a=ph.getBoundingClientRect(),m=scrn.getBoundingClientRect();
+ const x1=a.left-r.left+a.width*.15,y1=a.top-r.top+a.height*.2,x2=m.left-r.left+m.width*.78,y2=m.top-r.top+m.height*.32;
+ lp.setAttribute('d',`M${x1} ${y1} C${x1-40} ${y1-140},${x2+60} ${y2+120},${x2} ${y2}`)};
+const fro=new ResizeObserver(fit);fro.observe(rig);
+const P={sam:[190,150],reply:[790,95],field:[560,600],rest:[1100,760]};
+let ht=[];const at=(f,ms)=>ht.push(setTimeout(f,ms));
+const move=k=>{const t=`translate(${P[k][0]}px,${P[k][1]}px)`;mc.style.setProperty('--t',t);mc.style.transform=t};
+const click=()=>{mc.classList.remove('click');void mc.offsetWidth;mc.classList.add('click')};
+const typeInto=(el,txt,dur)=>{let k=0;const n=txt.length,st=Math.max(18,dur/n);const f=()=>{el.textContent=txt.slice(0,++k);if(k<n)at(f,st)};f()};
+const fly=()=>{const L=lp.getTotalLength();if(!L)return;const t0=performance.now();lc.style.opacity=1;const step=t=>{const u=Math.min(1,(t-t0)/900),pt=lp.getPointAtLength(L*u);lc.setAttribute('cx',pt.x);lc.setAttribute('cy',pt.y);if(u<1)requestAnimationFrame(step);else lc.style.opacity=0};requestAnimationFrame(step)};
+const places=['on the treadmill','making dinner','on the couch','still in bed'];
+let loop=0;
+const q=id=>$(id);
+function resetHero(){ht.forEach(clearTimeout);ht=[];
+ ['s1','s2','s3'].forEach(i=>q(i).classList.remove('on'));q('dg').classList.remove('on');q('dask').style.display='none';q('ok2').style.display='none';
+ q('rep').classList.remove('on');q('tx').textContent='';q('sent').style.display='none';q('sam').classList.remove('on');q('rb').classList.remove('hit');
+ q('dring').classList.add('spin');q('fid').classList.remove('on');q('say').classList.remove('off');q('sayt').textContent='';move('rest')}
+function finalState(){q('sayt').textContent='Tell Sam Thursday at 3 works and send it.';q('dg').classList.add('on');['s1','s2','s3'].forEach(i=>q(i).classList.add('on'));q('sam').classList.add('on');q('rep').classList.add('on');q('tx').textContent='Thursday works for me. See you at 3 pm.';q('dask').style.display='block';move('field')}
+function runHero(){
+ resetHero();const pl=places[loop++%places.length];q('loc').textContent=pl;q('loc2').textContent=pl;
+ at(()=>typeInto(q('sayt'),'Tell Sam Thursday at 3 works and send it.',1600),300);
+ at(fly,2100);
+ at(()=>q('dg').classList.add('on'),2900);
+ at(()=>move('sam'),3200);
+ at(()=>{click();q('sam').classList.add('on');q('s1').classList.add('on')},4050);
+ at(()=>move('reply'),4400);
+ at(()=>{click();q('rb').classList.add('hit');q('s2').classList.add('on');q('rep').classList.add('on')},5250);
+ at(()=>move('field'),5450);
+ at(()=>typeInto(q('tx'),'Thursday works for me. See you at 3 pm.',1500),5900);
+ at(()=>{q('s3').classList.add('on');q('dask').style.display='block';q('say').classList.add('off');fly()},7600);
+ at(()=>q('fid').classList.add('on'),9000);
+ at(()=>{q('fid').classList.remove('on');q('dask').style.display='none';q('ok2').style.display='block';q('dring').classList.remove('spin');q('sent').style.display='block';q('tx').style.opacity=.6;move('rest')},10300);
+ at(()=>{q('tx').style.opacity='';runHero()},14500);
+}
+fit();
+if(reduce)finalState();else runHero();
+
+/* suggestions demo */
+document.querySelectorAll('.sug .it').forEach(it=>it.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.classList.contains('ap'))it.classList.add('done');else it.classList.add('skip')}));
+
+/* waitlist: set WAITLIST_URL to a form endpoint (for example Formspree) that accepts a JSON POST */
+const WAITLIST_URL='';
+const uses=['Writing and email','Study','Coding','Everyday Mac tasks','From my iPhone'];
+$('picks').innerHTML=uses.map((u,i)=>`<label><input type="checkbox" name="use" value="${esc(u)}" id="use${i}"><span>${esc(u)}</span></label>`).join('');
+const thanks=em=>{$('wbody').innerHTML=`<div class="thanks"><span class="ring"></span><h3>You're on the list</h3><p class="muted">We'll email <b></b> once, when your invite is ready.</p></div>`;$('wbody').querySelector('b').textContent=em};
+try{const saved=localStorage.getItem('jarvis-waitlist');if(saved)thanks(saved)}catch(e){}
+$('wform').addEventListener('submit',async e=>{
+ e.preventDefault();const msg=$('wmsg'),em=$('wemail').value.trim(),send=$('wsend');
+ msg.className='msg';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent='Please enter a valid email address.';msg.classList.add('err');$('wemail').focus();return}
+ if(!WAITLIST_URL){msg.textContent='Sign-ups open very soon. This form is not connected yet, so nothing was sent.';return}
+ send.disabled=true;send.textContent='Joining…';
+ try{
+  const r=await fetch(WAITLIST_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em,uses:[...document.querySelectorAll('#picks input:checked')].map(c=>c.value)})});
+  if(!r.ok)throw 0;
+  try{localStorage.setItem('jarvis-waitlist',em)}catch(e){}
+  thanks(em);
+ }catch(err){send.disabled=false;send.textContent='Join the waitlist';msg.textContent='That didn\'t go through. Please check your connection and try again.';msg.classList.add('err')}
+});
+
+const feats=[
+['M4 6h16M4 12h10M4 18h7','Works in every app','Mail, Chrome, Slack, Notes, Cursor. It writes in the right style for each one.'],
+['M8 2v4M16 2v4M3 9h18M5 5h14v15H5z','Today, before you ask','Your calendar, to-dos and the mail that matters, from Apple\'s own apps.'],
+['M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v4','Speak instead of typing','Press ⌥M, or say "Hey Jarvis" if you turn it on. Recognised on your Mac.'],
+['M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16Zm0 4v4l3 2','Runs in the background','Start a message with & and keep working. Up to four tasks at once.'],
+['M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5','Study mode','Blurs everything else so one quiz or language drill has your full attention.'],
+['M12 3v18M3 12h18','Remembers what you tell it','Say "remember that…" Read, edit or delete any memory whenever you like.'],
+['M4 12h16M12 4l8 8-8 8','Quick actions on selection','Select text and tap Fix, Shorter, Translate or Reply right beside it.'],
+['M9 12l2 2 4-4M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Blocked apps stay private','Password managers and banking tabs are off limits by default.']
+];
+$('flist').innerHTML=feats.map(f=>`<div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${f[0]}"/></svg><b>${esc(f[1])}</b><p>${esc(f[2])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

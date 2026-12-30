@@ -1,0 +1,166 @@
+# Jarvis for iPhone. Generate the Xcode project with:  cd ios && xcodegen
+# Then open JarvisPhone.xcodeproj, pick your team under Signing & Capabilities (for all three targets),
+# and run on your iPhone.
+name: JarvisPhone
+options:
+  bundleIdPrefix: local.jarvis
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    # One id for the app and its extensions. The team id keeps it unique, which a free Apple ID needs;
+    # without a team (simulator builds) it ends in ".dev" instead of a bare dot.
+    JARVIS_ID: local.jarvis.phone.$(DEVELOPMENT_TEAM:default=dev)
+    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "0.2"
+    # The product name people see. Change it here to rename the iPhone app, widget and share sheet; Brand.name
+    # reads it from Info.plist. Bundle ids, the App Group and Keychain names stay the same (rule C9).
+    BRAND_NAME: Jarvis
+
+targets:
+  JarvisPhone:
+    type: application
+    platform: iOS
+    sources:
+      - path: app
+      - path: shared
+    dependencies:
+      - target: JarvisWidgets
+      - target: JarvisShare
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(JARVIS_ID)
+        PRODUCT_NAME: Jarvis
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+    entitlements:
+      path: app/Jarvis.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(JARVIS_ID)]
+        keychain-access-groups: [$(AppIdentifierPrefix)$(JARVIS_ID).shared]
+    info:
+      path: app/Info.plist
+      properties:
+        CFBundleDisplayName: $(BRAND_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The cyan ring on the app background, centred; the intro screen picks up from the same spot.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchRing
+          UIImageRespectsSafeAreaInsets: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Light
+        NSCameraUsageDescription: $(BRAND_NAME) uses the camera only to scan the pairing code shown on your Mac.
+        NSFaceIDUsageDescription: $(BRAND_NAME) asks for Face ID before it allows a serious step on your Mac, such as sending or deleting.
+        NSLocalNetworkUsageDescription: $(BRAND_NAME) talks to the $(BRAND_NAME) app on your Mac over your home Wi-Fi or Tailscale.
+        NSBonjourServices: [_http._tcp]
+        # Local addresses and Tailscale IPs. Newer Macs: HTTPS pinned to the certificate in the pairing code.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: local.jarvis.pair
+            CFBundleURLSchemes: [jarvis]
+        NSSupportsLiveActivities: true
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [local.jarvis.phone.refresh]
+        JarvisAppGroup: group.$(JARVIS_ID)
+        JarvisKeychainGroup: $(AppIdentifierPrefix)$(JARVIS_ID).shared
+
+  JarvisWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: widgets
+      - path: shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(JARVIS_ID).widgets
+        PRODUCT_NAME: JarvisWidgets
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    entitlements:
+      path: widgets/JarvisWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(JARVIS_ID)]
+    info:
+      path: widgets/Info.plist
+      properties:
+        CFBundleDisplayName: $(BRAND_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        JarvisAppGroup: group.$(JARVIS_ID)
+
+  JarvisShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: share
+      - path: shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(JARVIS_ID).share
+        PRODUCT_NAME: JarvisShare
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+    entitlements:
+      path: share/JarvisShare.entitlements
+      properties:
+        com.apple.security.application-groups: [group.$(JARVIS_ID)]
+        keychain-access-groups: [$(AppIdentifierPrefix)$(JARVIS_ID).shared]
+    info:
+      path: share/Info.plist
+      properties:
+        CFBundleDisplayName: $(BRAND_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSLocalNetworkUsageDescription: $(BRAND_NAME) sends what you share to the $(BRAND_NAME) app on your Mac.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+        JarvisAppGroup: group.$(JARVIS_ID)
+        JarvisKeychainGroup: $(AppIdentifierPrefix)$(JARVIS_ID).shared
+
+  JarvisPhoneTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: tests
+    dependencies:
+      - target: JarvisPhone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(JARVIS_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        # The app's product is Jarvis.app (not JarvisPhone.app).
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Jarvis.app/Jarvis
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  JarvisPhone:
+    build:
+      targets:
+        JarvisPhone: all
+        JarvisPhoneTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [JarvisPhoneTests]

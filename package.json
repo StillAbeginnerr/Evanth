@@ -1,0 +1,21 @@
+{
+  "name": "jarvis-dev-tools",
+  "private": true,
+  "description": "Dev tooling for Jarvis: SwiftLint + swift-format for the Swift apps, oxlint + Prettier for web/ pages and markdown.",
+  "scripts": {
+    "lint": "npm run lint:swift && npm run lint:web && npm run lint:structure",
+    "lint:swift": "swiftlint lint --quiet",
+    "lint:swift:fix": "swiftlint lint --fix --quiet",
+    "lint:web": "node scripts/lint-web.mjs",
+    "lint:structure": "node scripts/check-structure.mjs",
+    "format": "npm run format:swift && npm run format:web",
+    "format:swift": "swift format --in-place --recursive --parallel mac/sources mac/tests ios/app ios/shared ios/widgets ios/share ios/tests",
+    "format:web": "prettier --write \"web/**/*.html\" \"*.md\" \"docs/*.md\"",
+    "format:check": "swift format lint --recursive --parallel mac/sources mac/tests ios/app ios/shared ios/widgets ios/share ios/tests && prettier --check \"web/**/*.html\" \"*.md\" \"docs/*.md\"",
+    "check": "npm run lint && ./mac/test.sh"
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0",
+    "prettier": "^3.10.2"
+  }
+}

@@ -1,0 +1,826 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		049C597DD39C50DB4B46E836 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BA9596E033BAD2015947EE /* SharedStore.swift */; };
+		0D3D5399FD00CACF27E006CB /* JarvisWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 295306C828D4EB52B539A006 /* JarvisWidgets.swift */; };
+		1B406FEE0C18E441380AB2A6 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA2AD1A8D41FEBD22AF4A21 /* ShareViewController.swift */; };
+		1EFB220910FFCC48DB30ED33 /* JarvisWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B990CF3BBACD7C33253B34B3 /* JarvisWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		26649C5097897CAF6E75BB61 /* Design.swift in Sources */ = {isa = PBXBuildFile; fileRef = F36626DB21A381540176A850 /* Design.swift */; };
+		2BF01D49EE7DC4027D7F602F /* OfflineCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D961FD02885C2F69ACC878 /* OfflineCache.swift */; };
+		2DD8AA3FA6A618980C87FFB3 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DF06BC9160626A12746B98E /* ChatView.swift */; };
+		304175C5BEF96D229251A9B9 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87A8C33F2BF767077638C1A /* Pairing.swift */; };
+		30925C77FBAD117AFB40FCA9 /* JarvisClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838D7FB66863149A3905D394 /* JarvisClient.swift */; };
+		3A99AAB8DF2A62CD1D6EEDF0 /* JarvisClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838D7FB66863149A3905D394 /* JarvisClient.swift */; };
+		3C0C8244E63E3B027F3923F5 /* AppModel+Offline.swift in Sources */ = {isa = PBXBuildFile; fileRef = E48813197D9EA90532D5BDA9 /* AppModel+Offline.swift */; };
+		3F2B07C8D8AF0AA0FF202188 /* JarvisApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39C280D21508DB71B834890F /* JarvisApp.swift */; };
+		475972D2D5C7D174DDABAB3D /* RoutinesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22EB96B3CBC362D4DDD00D92 /* RoutinesView.swift */; };
+		4A1B399271E110A1D20E5257 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672EFB74C8B7C96D4172B510 /* Brand.swift */; };
+		51D2854FA0125874B7CD4B41 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B203E5254D3200B50862B378 /* Models.swift */; };
+		58B79BD8E3BB82987A8C6F95 /* ItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8384F5965039FFE4C2E4831E /* ItemRow.swift */; };
+		5C340E1445BFE5325E764073 /* JarvisClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838D7FB66863149A3905D394 /* JarvisClient.swift */; };
+		5FE6200D2FD2F4678131AC7F /* ScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98D4340044D418EDF2BF26A /* ScreenView.swift */; };
+		663FCA984278FC7FD89C6DBA /* PairView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63A8F44844C91D1E3EB9E217 /* PairView.swift */; };
+		6B4662BD65EBE5DE6A561A0C /* OfflineCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D961FD02885C2F69ACC878 /* OfflineCache.swift */; };
+		71937822CC89F37FA71E342E /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87A8C33F2BF767077638C1A /* Pairing.swift */; };
+		72192C9D7C3B04CB8273C94A /* ImageShrink.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5E0EA52FA81E46F3092F7C /* ImageShrink.swift */; };
+		769B39DA2C09E2345AFE7B0A /* Signing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D71FD781632F6E9985B8B39 /* Signing.swift */; };
+		7ADFECB780A204E633C6FFAD /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672EFB74C8B7C96D4172B510 /* Brand.swift */; };
+		8E20411C9D251EFD59504BFE /* OfflineCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52D961FD02885C2F69ACC878 /* OfflineCache.swift */; };
+		9CCC880D5A36692B14285AAD /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B203E5254D3200B50862B378 /* Models.swift */; };
+		A8F225126F96D7BCCFF9381B /* Voice.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1DE881BBCE572FF4697CF31 /* Voice.swift */; };
+		AA8A78BD7C554C88E8E15F68 /* Pairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B87A8C33F2BF767077638C1A /* Pairing.swift */; };
+		AC687BB3AC2C6CD307FBE448 /* ApprovalCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEBF46A2EFB3EEED34C4831C /* ApprovalCard.swift */; };
+		B18EF9B827A14B6FD4541754 /* Signing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D71FD781632F6E9985B8B39 /* Signing.swift */; };
+		B26CC35351FEDD7308718480 /* LeadsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89C69CC3C61EA076140AD0B /* LeadsView.swift */; };
+		B53E5DD3E1B2EECCC71DD05F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B203E5254D3200B50862B378 /* Models.swift */; };
+		B6EEF56D4C5794AB9D63DB0B /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BA9596E033BAD2015947EE /* SharedStore.swift */; };
+		B9B98D891A774D632D203E9D /* DetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED5044A455030D29BCBF6C5D /* DetailsView.swift */; };
+		B9E3AFCE4CF09B58E87FCDE4 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5110B4E37D90F2DCE2EBD419 /* Intents.swift */; };
+		C8FADB8C1DD31ADB39456271 /* ChatModel+Restore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 923683E4B1BF4292055385C9 /* ChatModel+Restore.swift */; };
+		CEB777E668835BE75D9D385B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B4EBCBB4986CE65E4307FCE /* AppModel.swift */; };
+		CF446F2DDB893254DE66E679 /* JarvisShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0BFF9BAC5070312D02A83F90 /* JarvisShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D73F0C1803BB271E6AB0D2B2 /* SharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BA9596E033BAD2015947EE /* SharedStore.swift */; };
+		DE9C9673819B785AFEFEECEF /* PastChatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E3F53CDE8DE3DCBFDBBE778 /* PastChatsView.swift */; };
+		E4B647E7B5353994FCF19844 /* Signing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D71FD781632F6E9985B8B39 /* Signing.swift */; };
+		E5BFAEBB1965DBD7ADC9513B /* StatusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83282305A3954E587781CDE6 /* StatusView.swift */; };
+		E8864FD8BA9EF613C0158E5C /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672EFB74C8B7C96D4172B510 /* Brand.swift */; };
+		EB5980FDFA530700BD90636A /* ActivityGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A0E6B6E382449FEAE9F033 /* ActivityGroup.swift */; };
+		F058B9A017DB7372FBE9387C /* HistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338EBAC74F5CE7D0E835D1CA /* HistoryStore.swift */; };
+		F061C99530426F8D33E418EE /* BriefingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 154979622FD6E499A3617144 /* BriefingView.swift */; };
+		F1EFF186E8ACB01475BD59AD /* Background.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64A5DEA8EA8099ACC5C40FAE /* Background.swift */; };
+		F3F650412380500ED0B0C230 /* JarvisPhoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B94E5E1E91ACF455E293349 /* JarvisPhoneTests.swift */; };
+		F8FCEB22DC6E5B721072C89B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 193F3A57CD130DD60C785881 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		56AC075FEBF31136630E28B2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9DF947FC5EBFB7BC84205EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9173FBF2A8FD3EBE1C0B791A;
+			remoteInfo = JarvisPhone;
+		};
+		9886E860D5A68162BAB3C33D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9DF947FC5EBFB7BC84205EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A98680A2FD4DD997ADFE7DD2;
+			remoteInfo = JarvisShare;
+		};
+		9956F3BFB2EB55A9A1DBFAFC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A9DF947FC5EBFB7BC84205EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8551FE6882A3FCBBF4D0D10B;
+			remoteInfo = JarvisWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DCBA90B0F3E0D505B742DEB1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				1EFB220910FFCC48DB30ED33 /* JarvisWidgets.appex in Embed Foundation Extensions */,
+				CF446F2DDB893254DE66E679 /* JarvisShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0BFF9BAC5070312D02A83F90 /* JarvisShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JarvisShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		0E3F53CDE8DE3DCBFDBBE778 /* PastChatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PastChatsView.swift; sourceTree = "<group>"; };
+		12BA9596E033BAD2015947EE /* SharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedStore.swift; sourceTree = "<group>"; };
+		154979622FD6E499A3617144 /* BriefingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BriefingView.swift; sourceTree = "<group>"; };
+		15617866500E317861AA8093 /* JarvisPhone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = JarvisPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		193F3A57CD130DD60C785881 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		1B94E5E1E91ACF455E293349 /* JarvisPhoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisPhoneTests.swift; sourceTree = "<group>"; };
+		1DF06BC9160626A12746B98E /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		20FC76A5883CEEB2FF077ADC /* Jarvis.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Jarvis.entitlements; sourceTree = "<group>"; };
+		22A0E6B6E382449FEAE9F033 /* ActivityGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityGroup.swift; sourceTree = "<group>"; };
+		22EB96B3CBC362D4DDD00D92 /* RoutinesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutinesView.swift; sourceTree = "<group>"; };
+		24103B7473176CE47972AA06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		295306C828D4EB52B539A006 /* JarvisWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisWidgets.swift; sourceTree = "<group>"; };
+		2B4EBCBB4986CE65E4307FCE /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2FA2AD1A8D41FEBD22AF4A21 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		338EBAC74F5CE7D0E835D1CA /* HistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryStore.swift; sourceTree = "<group>"; };
+		39C280D21508DB71B834890F /* JarvisApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisApp.swift; sourceTree = "<group>"; };
+		5110B4E37D90F2DCE2EBD419 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		52D961FD02885C2F69ACC878 /* OfflineCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineCache.swift; sourceTree = "<group>"; };
+		63A8F44844C91D1E3EB9E217 /* PairView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairView.swift; sourceTree = "<group>"; };
+		64A5DEA8EA8099ACC5C40FAE /* Background.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Background.swift; sourceTree = "<group>"; };
+		663EF36F3ED79B71F1B8556B /* JarvisPhoneTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = JarvisPhoneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		672EFB74C8B7C96D4172B510 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		67B6D39E9FB412B096AD78E2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		750B80C2D92E136E20DD139D /* JarvisWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JarvisWidgets.entitlements; sourceTree = "<group>"; };
+		7C7097203EFA4867863C5CF1 /* JarvisShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = JarvisShare.entitlements; sourceTree = "<group>"; };
+		83282305A3954E587781CDE6 /* StatusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusView.swift; sourceTree = "<group>"; };
+		8384F5965039FFE4C2E4831E /* ItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRow.swift; sourceTree = "<group>"; };
+		838D7FB66863149A3905D394 /* JarvisClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JarvisClient.swift; sourceTree = "<group>"; };
+		923683E4B1BF4292055385C9 /* ChatModel+Restore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ChatModel+Restore.swift"; sourceTree = "<group>"; };
+		9D71FD781632F6E9985B8B39 /* Signing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signing.swift; sourceTree = "<group>"; };
+		A98D4340044D418EDF2BF26A /* ScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenView.swift; sourceTree = "<group>"; };
+		AA1C027314DD5CF50E795001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AEBF46A2EFB3EEED34C4831C /* ApprovalCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApprovalCard.swift; sourceTree = "<group>"; };
+		B203E5254D3200B50862B378 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B87A8C33F2BF767077638C1A /* Pairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pairing.swift; sourceTree = "<group>"; };
+		B89C69CC3C61EA076140AD0B /* LeadsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadsView.swift; sourceTree = "<group>"; };
+		B990CF3BBACD7C33253B34B3 /* JarvisWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = JarvisWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E1DE881BBCE572FF4697CF31 /* Voice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Voice.swift; sourceTree = "<group>"; };
+		E48813197D9EA90532D5BDA9 /* AppModel+Offline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppModel+Offline.swift"; sourceTree = "<group>"; };
+		EC5E0EA52FA81E46F3092F7C /* ImageShrink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageShrink.swift; sourceTree = "<group>"; };
+		ED5044A455030D29BCBF6C5D /* DetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailsView.swift; sourceTree = "<group>"; };
+		F36626DB21A381540176A850 /* Design.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Design.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0DB87E0EE7A63CE1E9B50F17 /* tests */ = {
+			isa = PBXGroup;
+			children = (
+				1B94E5E1E91ACF455E293349 /* JarvisPhoneTests.swift */,
+			);
+			path = tests;
+			sourceTree = "<group>";
+		};
+		1DC2415864C5F6D63FD051DA /* app */ = {
+			isa = PBXGroup;
+			children = (
+				193F3A57CD130DD60C785881 /* Assets.xcassets */,
+				67B6D39E9FB412B096AD78E2 /* Info.plist */,
+				5110B4E37D90F2DCE2EBD419 /* Intents.swift */,
+				20FC76A5883CEEB2FF077ADC /* Jarvis.entitlements */,
+				39C280D21508DB71B834890F /* JarvisApp.swift */,
+				602C94CD5F93C59BF09112C9 /* core */,
+				9868DC895CC591B018BEC039 /* ui */,
+			);
+			path = app;
+			sourceTree = "<group>";
+		};
+		602C94CD5F93C59BF09112C9 /* core */ = {
+			isa = PBXGroup;
+			children = (
+				2B4EBCBB4986CE65E4307FCE /* AppModel.swift */,
+				E48813197D9EA90532D5BDA9 /* AppModel+Offline.swift */,
+				64A5DEA8EA8099ACC5C40FAE /* Background.swift */,
+				923683E4B1BF4292055385C9 /* ChatModel+Restore.swift */,
+				338EBAC74F5CE7D0E835D1CA /* HistoryStore.swift */,
+				EC5E0EA52FA81E46F3092F7C /* ImageShrink.swift */,
+				E1DE881BBCE572FF4697CF31 /* Voice.swift */,
+			);
+			path = core;
+			sourceTree = "<group>";
+		};
+		6D050D029EB725D03061FF61 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				15617866500E317861AA8093 /* JarvisPhone.app */,
+				663EF36F3ED79B71F1B8556B /* JarvisPhoneTests.xctest */,
+				0BFF9BAC5070312D02A83F90 /* JarvisShare.appex */,
+				B990CF3BBACD7C33253B34B3 /* JarvisWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7AFF4731B846B7AEB044928D = {
+			isa = PBXGroup;
+			children = (
+				1DC2415864C5F6D63FD051DA /* app */,
+				AB89A8F7D4DEC055C9177E13 /* share */,
+				ED406B8B138282B494D5DA90 /* shared */,
+				0DB87E0EE7A63CE1E9B50F17 /* tests */,
+				9ACD2FEC9C67060AFC810622 /* widgets */,
+				6D050D029EB725D03061FF61 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9868DC895CC591B018BEC039 /* ui */ = {
+			isa = PBXGroup;
+			children = (
+				22A0E6B6E382449FEAE9F033 /* ActivityGroup.swift */,
+				AEBF46A2EFB3EEED34C4831C /* ApprovalCard.swift */,
+				154979622FD6E499A3617144 /* BriefingView.swift */,
+				1DF06BC9160626A12746B98E /* ChatView.swift */,
+				F36626DB21A381540176A850 /* Design.swift */,
+				ED5044A455030D29BCBF6C5D /* DetailsView.swift */,
+				8384F5965039FFE4C2E4831E /* ItemRow.swift */,
+				B89C69CC3C61EA076140AD0B /* LeadsView.swift */,
+				63A8F44844C91D1E3EB9E217 /* PairView.swift */,
+				0E3F53CDE8DE3DCBFDBBE778 /* PastChatsView.swift */,
+				22EB96B3CBC362D4DDD00D92 /* RoutinesView.swift */,
+				A98D4340044D418EDF2BF26A /* ScreenView.swift */,
+				83282305A3954E587781CDE6 /* StatusView.swift */,
+			);
+			path = ui;
+			sourceTree = "<group>";
+		};
+		9ACD2FEC9C67060AFC810622 /* widgets */ = {
+			isa = PBXGroup;
+			children = (
+				AA1C027314DD5CF50E795001 /* Info.plist */,
+				750B80C2D92E136E20DD139D /* JarvisWidgets.entitlements */,
+				295306C828D4EB52B539A006 /* JarvisWidgets.swift */,
+			);
+			path = widgets;
+			sourceTree = "<group>";
+		};
+		AB89A8F7D4DEC055C9177E13 /* share */ = {
+			isa = PBXGroup;
+			children = (
+				24103B7473176CE47972AA06 /* Info.plist */,
+				7C7097203EFA4867863C5CF1 /* JarvisShare.entitlements */,
+				2FA2AD1A8D41FEBD22AF4A21 /* ShareViewController.swift */,
+			);
+			path = share;
+			sourceTree = "<group>";
+		};
+		ED406B8B138282B494D5DA90 /* shared */ = {
+			isa = PBXGroup;
+			children = (
+				672EFB74C8B7C96D4172B510 /* Brand.swift */,
+				838D7FB66863149A3905D394 /* JarvisClient.swift */,
+				B203E5254D3200B50862B378 /* Models.swift */,
+				52D961FD02885C2F69ACC878 /* OfflineCache.swift */,
+				B87A8C33F2BF767077638C1A /* Pairing.swift */,
+				12BA9596E033BAD2015947EE /* SharedStore.swift */,
+				9D71FD781632F6E9985B8B39 /* Signing.swift */,
+			);
+			path = shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8551FE6882A3FCBBF4D0D10B /* JarvisWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4F3F570364A36C23F6DF1203 /* Build configuration list for PBXNativeTarget "JarvisWidgets" */;
+			buildPhases = (
+				A289E51D01D260B6A5B2850F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JarvisWidgets;
+			packageProductDependencies = (
+			);
+			productName = JarvisWidgets;
+			productReference = B990CF3BBACD7C33253B34B3 /* JarvisWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8E49F3CD4026831399932D64 /* JarvisPhoneTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 052ED381A7F7AD8F98FC3F12 /* Build configuration list for PBXNativeTarget "JarvisPhoneTests" */;
+			buildPhases = (
+				B9154C60C06EEF928B3D1A20 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A20CD6BEA391B1139B28757E /* PBXTargetDependency */,
+			);
+			name = JarvisPhoneTests;
+			packageProductDependencies = (
+			);
+			productName = JarvisPhoneTests;
+			productReference = 663EF36F3ED79B71F1B8556B /* JarvisPhoneTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		9173FBF2A8FD3EBE1C0B791A /* JarvisPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BFBA35F9B93CC06342058A7D /* Build configuration list for PBXNativeTarget "JarvisPhone" */;
+			buildPhases = (
+				7EC6F870B614AED4040C01E5 /* Sources */,
+				DB875AAD528DE7E0913E9F81 /* Resources */,
+				DCBA90B0F3E0D505B742DEB1 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A33BA4101EDC86A669EF45B /* PBXTargetDependency */,
+				74E32B9157D8AAAABBB5226B /* PBXTargetDependency */,
+			);
+			name = JarvisPhone;
+			packageProductDependencies = (
+			);
+			productName = JarvisPhone;
+			productReference = 15617866500E317861AA8093 /* JarvisPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A98680A2FD4DD997ADFE7DD2 /* JarvisShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 870BBB3DE0730CDA17B792F5 /* Build configuration list for PBXNativeTarget "JarvisShare" */;
+			buildPhases = (
+				33D253772DF1AA142FBE3B49 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JarvisShare;
+			packageProductDependencies = (
+			);
+			productName = JarvisShare;
+			productReference = 0BFF9BAC5070312D02A83F90 /* JarvisShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A9DF947FC5EBFB7BC84205EA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					8551FE6882A3FCBBF4D0D10B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					8E49F3CD4026831399932D64 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					9173FBF2A8FD3EBE1C0B791A = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					A98680A2FD4DD997ADFE7DD2 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 5E5154A7E064AB9C02423E58 /* Build configuration list for PBXProject "JarvisPhone" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7AFF4731B846B7AEB044928D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6D050D029EB725D03061FF61 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9173FBF2A8FD3EBE1C0B791A /* JarvisPhone */,
+				8551FE6882A3FCBBF4D0D10B /* JarvisWidgets */,
+				A98680A2FD4DD997ADFE7DD2 /* JarvisShare */,
+				8E49F3CD4026831399932D64 /* JarvisPhoneTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DB875AAD528DE7E0913E9F81 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F8FCEB22DC6E5B721072C89B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		33D253772DF1AA142FBE3B49 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E8864FD8BA9EF613C0158E5C /* Brand.swift in Sources */,
+				5C340E1445BFE5325E764073 /* JarvisClient.swift in Sources */,
+				9CCC880D5A36692B14285AAD /* Models.swift in Sources */,
+				2BF01D49EE7DC4027D7F602F /* OfflineCache.swift in Sources */,
+				71937822CC89F37FA71E342E /* Pairing.swift in Sources */,
+				1B406FEE0C18E441380AB2A6 /* ShareViewController.swift in Sources */,
+				D73F0C1803BB271E6AB0D2B2 /* SharedStore.swift in Sources */,
+				B18EF9B827A14B6FD4541754 /* Signing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7EC6F870B614AED4040C01E5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB5980FDFA530700BD90636A /* ActivityGroup.swift in Sources */,
+				3C0C8244E63E3B027F3923F5 /* AppModel+Offline.swift in Sources */,
+				CEB777E668835BE75D9D385B /* AppModel.swift in Sources */,
+				AC687BB3AC2C6CD307FBE448 /* ApprovalCard.swift in Sources */,
+				F1EFF186E8ACB01475BD59AD /* Background.swift in Sources */,
+				7ADFECB780A204E633C6FFAD /* Brand.swift in Sources */,
+				F061C99530426F8D33E418EE /* BriefingView.swift in Sources */,
+				C8FADB8C1DD31ADB39456271 /* ChatModel+Restore.swift in Sources */,
+				2DD8AA3FA6A618980C87FFB3 /* ChatView.swift in Sources */,
+				26649C5097897CAF6E75BB61 /* Design.swift in Sources */,
+				B9B98D891A774D632D203E9D /* DetailsView.swift in Sources */,
+				F058B9A017DB7372FBE9387C /* HistoryStore.swift in Sources */,
+				72192C9D7C3B04CB8273C94A /* ImageShrink.swift in Sources */,
+				B9E3AFCE4CF09B58E87FCDE4 /* Intents.swift in Sources */,
+				58B79BD8E3BB82987A8C6F95 /* ItemRow.swift in Sources */,
+				3F2B07C8D8AF0AA0FF202188 /* JarvisApp.swift in Sources */,
+				3A99AAB8DF2A62CD1D6EEDF0 /* JarvisClient.swift in Sources */,
+				B26CC35351FEDD7308718480 /* LeadsView.swift in Sources */,
+				51D2854FA0125874B7CD4B41 /* Models.swift in Sources */,
+				6B4662BD65EBE5DE6A561A0C /* OfflineCache.swift in Sources */,
+				663FCA984278FC7FD89C6DBA /* PairView.swift in Sources */,
+				304175C5BEF96D229251A9B9 /* Pairing.swift in Sources */,
+				DE9C9673819B785AFEFEECEF /* PastChatsView.swift in Sources */,
+				475972D2D5C7D174DDABAB3D /* RoutinesView.swift in Sources */,
+				5FE6200D2FD2F4678131AC7F /* ScreenView.swift in Sources */,
+				049C597DD39C50DB4B46E836 /* SharedStore.swift in Sources */,
+				769B39DA2C09E2345AFE7B0A /* Signing.swift in Sources */,
+				E5BFAEBB1965DBD7ADC9513B /* StatusView.swift in Sources */,
+				A8F225126F96D7BCCFF9381B /* Voice.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A289E51D01D260B6A5B2850F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A1B399271E110A1D20E5257 /* Brand.swift in Sources */,
+				30925C77FBAD117AFB40FCA9 /* JarvisClient.swift in Sources */,
+				0D3D5399FD00CACF27E006CB /* JarvisWidgets.swift in Sources */,
+				B53E5DD3E1B2EECCC71DD05F /* Models.swift in Sources */,
+				8E20411C9D251EFD59504BFE /* OfflineCache.swift in Sources */,
+				AA8A78BD7C554C88E8E15F68 /* Pairing.swift in Sources */,
+				B6EEF56D4C5794AB9D63DB0B /* SharedStore.swift in Sources */,
+				E4B647E7B5353994FCF19844 /* Signing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B9154C60C06EEF928B3D1A20 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3F650412380500ED0B0C230 /* JarvisPhoneTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2A33BA4101EDC86A669EF45B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8551FE6882A3FCBBF4D0D10B /* JarvisWidgets */;
+			targetProxy = 9956F3BFB2EB55A9A1DBFAFC /* PBXContainerItemProxy */;
+		};
+		74E32B9157D8AAAABBB5226B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A98680A2FD4DD997ADFE7DD2 /* JarvisShare */;
+			targetProxy = 9886E860D5A68162BAB3C33D /* PBXContainerItemProxy */;
+		};
+		A20CD6BEA391B1139B28757E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9173FBF2A8FD3EBE1C0B791A /* JarvisPhone */;
+			targetProxy = 56AC075FEBF31136630E28B2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0D0EF0459BFF3F2D5A0A9884 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BRAND_NAME = Jarvis;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				JARVIS_ID = "local.jarvis.phone.$(DEVELOPMENT_TEAM:default=dev)";
+				MARKETING_VERSION = 0.2;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		1CF2A05EF9CA58E4438CBA83 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Jarvis.app/Jarvis";
+			};
+			name = Release;
+		};
+		6E3D3115CAA1187B76062E9C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = app/Jarvis.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = app/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID)";
+				PRODUCT_NAME = Jarvis;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		73E9166D31684CC9027ABB2B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = widgets/JarvisWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).widgets";
+				PRODUCT_NAME = JarvisWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		75D012BF2241B3DDD5905336 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = share/JarvisShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).share";
+				PRODUCT_NAME = JarvisShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		7F6E9DEF3FF7E3CE6B494657 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BRAND_NAME = Jarvis;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 2;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				JARVIS_ID = "local.jarvis.phone.$(DEVELOPMENT_TEAM:default=dev)";
+				MARKETING_VERSION = 0.2;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		82FDEBE3EF6BDAFCB3F2C6F0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = widgets/JarvisWidgets.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = widgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).widgets";
+				PRODUCT_NAME = JarvisWidgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		9A20E070FCBBEFD0B7EBB87B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = share/JarvisShare.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = share/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).share";
+				PRODUCT_NAME = JarvisShare;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		DF6872652A2766A819222956 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID).tests";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Jarvis.app/Jarvis";
+			};
+			name = Debug;
+		};
+		F51317B217E491224317A8EB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = app/Jarvis.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = app/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(JARVIS_ID)";
+				PRODUCT_NAME = Jarvis;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		052ED381A7F7AD8F98FC3F12 /* Build configuration list for PBXNativeTarget "JarvisPhoneTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF6872652A2766A819222956 /* Debug */,
+				1CF2A05EF9CA58E4438CBA83 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4F3F570364A36C23F6DF1203 /* Build configuration list for PBXNativeTarget "JarvisWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82FDEBE3EF6BDAFCB3F2C6F0 /* Debug */,
+				73E9166D31684CC9027ABB2B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5E5154A7E064AB9C02423E58 /* Build configuration list for PBXProject "JarvisPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0D0EF0459BFF3F2D5A0A9884 /* Debug */,
+				7F6E9DEF3FF7E3CE6B494657 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		870BBB3DE0730CDA17B792F5 /* Build configuration list for PBXNativeTarget "JarvisShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A20E070FCBBEFD0B7EBB87B /* Debug */,
+				75D012BF2241B3DDD5905336 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BFBA35F9B93CC06342058A7D /* Build configuration list for PBXNativeTarget "JarvisPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F51317B217E491224317A8EB /* Debug */,
+				6E3D3115CAA1187B76062E9C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A9DF947FC5EBFB7BC84205EA /* Project object */;
+}
