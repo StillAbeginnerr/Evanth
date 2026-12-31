@@ -1,5 +1,4 @@
-# Evanth AI
-
+# Jarvis
 The app is called Jarvis (bundle id local.jarvis).
 
 An open source AI assistant for the Mac, with an iPhone companion. Press **⌥Space** over any app and a glass bar opens.
